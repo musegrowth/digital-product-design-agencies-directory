@@ -193,7 +193,7 @@ export function Navbar() {
           <Button asChild variant="ghost" size="sm" className="px-3">
             <Link href="/login">Sign in</Link>
           </Button>
-          <Button asChild variant="outline" size="sm">
+          <Button asChild size="sm">
             <Link href="/submit-project">Submit a project</Link>
           </Button>
         </div>
