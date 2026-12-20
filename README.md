@@ -28,7 +28,7 @@ The project is already scaffolded and installed. From scratch, the equivalent co
 
 ```bash
 # 1. Scaffold (note: npm rejects folder names with spaces/capitals,
-#    so this repo was scaffolded manually — use a slug name if you re-run it)
+#    so this repo was scaffolded manually: use a slug name if you re-run it)
 npx create-next-app@latest agency-cluster \
   --typescript --tailwind --eslint --app --src-dir --import-alias "@/*"
 
@@ -41,7 +41,7 @@ npm i framer-motion lucide-react next-themes \
   @radix-ui/react-dialog @radix-ui/react-avatar @radix-ui/react-tabs \
   @radix-ui/react-tooltip @radix-ui/react-label
 
-# 3. (Optional) shadcn/ui CLI — this repo hand-rolls the same primitives
+# 3. (Optional) shadcn/ui CLI: this repo hand-rolls the same primitives
 npx shadcn@latest init
 npx shadcn@latest add button accordion switch input badge
 ```
@@ -102,7 +102,7 @@ src/
 
 All colour, radius, shadow, and animation tokens live in `src/app/globals.css`:
 
-- `:root` holds the light palette in OKLCH, `.dark` overrides it — every component
+- `:root` holds the light palette in OKLCH, `.dark` overrides it: every component
   reads semantic tokens (`bg-background`, `text-muted-foreground`, `border-border`),
   so dark mode needs no per-component work.
 - `@theme inline` maps tokens to Tailwind utilities and registers keyframes
@@ -111,12 +111,12 @@ All colour, radius, shadow, and animation tokens live in `src/app/globals.css`:
   `mask-fade-b`, `no-scrollbar`, `surface-card`.
 - `prefers-reduced-motion` disables animation globally.
 
-Accent colour is a single token (`--accent`) — change it once to rebrand.
+Accent colour is a single token (`--accent`): change it once to rebrand.
 
 ## Wiring it up
 
 Both forms (`project-brief-form.tsx`, `contact-form.tsx`) simulate submission with a
 timeout. Replace the simulated `await` in `onSubmit` with a `fetch` to a route
 handler or your CRM, and throw on a failed response to show the error state. The
-footer newsletter form (`layout/newsletter-form.tsx`) is also simulated. All content lives in `src/lib/data/*` — swap those files for a
+footer newsletter form (`layout/newsletter-form.tsx`) is also simulated. All content lives in `src/lib/data/*`: swap those files for a
 CMS or database query and every page updates.

@@ -53,7 +53,7 @@ export function SummarizeWithChatGPT({
             Summarize this page with ChatGPT
           </h2>
           <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted-foreground">
-            Open this ranking in ChatGPT with a prompt already written — it
+            Open this ranking in ChatGPT with a prompt already written. It
             reads the list and hands you back a shortlist you can paste into a
             brief.
           </p>

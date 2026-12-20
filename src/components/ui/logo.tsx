@@ -13,7 +13,7 @@ export function Logo({
   return (
     <Link
       href={href}
-      aria-label={`${siteConfig.name} — home`}
+      aria-label={`${siteConfig.name} home page`}
       className={cn(
         "group inline-flex items-center gap-2 font-display text-lg font-bold text-foreground",
         className,

@@ -1,14 +1,11 @@
 import {
   BadgeCheck,
   ClipboardCheck,
-  Eye,
   FileSearch,
   Gauge,
   ScrollText,
   Send,
-  ShieldCheck,
   Sparkles,
-  Users,
   Workflow,
   type LucideIcon,
 } from "lucide-react";
@@ -48,30 +45,83 @@ export const steps: Step[] = [
   },
 ];
 
-export type TrustPillar = {
+export type HiringGuideTopic = {
+  id: string;
   title: string;
-  description: string;
-  icon: LucideIcon;
+  body: string;
+  /** Optional side-by-side comparison, e.g. UX vs UI responsibilities. */
+  compare?: { label: string; summary: string; items: string[] }[];
+  question: string;
+  redFlag: string;
 };
 
-export const trustPillars: TrustPillar[] = [
+export const hiringGuide: HiringGuideTopic[] = [
   {
-    title: "Human-Curated",
-    description:
-      "An editor reviews every agency's portfolio and case studies. No automated scraping. No pay-to-play.",
-    icon: Users,
+    id: "research",
+    title: "User research is the foundation",
+    body: "Research is what turns design decisions from opinions into evidence. Agencies that treat it as an optional add-on tend to redesign twice: once to launch, and again when real users struggle. A serious proposal names the research methods, how many users will take part, and what you receive at the end.",
+    question:
+      "Walk me through a recent research project: which methods you used, how many users you spoke to, and which design decision changed because of what you found.",
+    redFlag:
+      "Research appears as a single “discovery” line item, with no methods, participants or outputs listed.",
   },
   {
-    title: "Verified Listings",
-    description:
-      "Each agency's website, LinkedIn, Clutch, and Dribbble or Behance presence is checked before it is ranked.",
-    icon: ShieldCheck,
+    id: "ux-vs-ui",
+    title: "UX design and UI design are different jobs",
+    body: "Many studios are strong at one and only adequate at the other. Polished screens can hide weak flows, and solid flows can ship with an inconsistent interface. Check that the team covers the half your product needs most.",
+    compare: [
+      {
+        label: "UX design",
+        summary: "How the product works",
+        items: [
+          "Information architecture",
+          "User flows and interaction logic",
+          "Error, empty and loading states",
+          "Onboarding",
+        ],
+      },
+      {
+        label: "UI design",
+        summary: "How the product looks",
+        items: [
+          "Visual hierarchy and layout",
+          "Typography and colour",
+          "Component library and design system",
+          "Micro-interactions",
+        ],
+      },
+    ],
+    question:
+      "Who on the team owns UX and who owns UI, and can I see the flows and wireframes behind one of the finished screens you showed me?",
+    redFlag:
+      "The portfolio shows only final screens, with no flows, wireframes or rejected options.",
   },
   {
-    title: "Transparent Ranking",
-    description:
-      "Our method is public. You can see why any agency holds its position, at any time.",
-    icon: Eye,
+    id: "case-studies",
+    title: "Judge case studies, not screenshots",
+    body: "A screenshot shows taste. A case study shows how the agency thinks. A useful one states the problem, the constraints, the agency’s exact role, the process, and what changed after launch, with numbers where the client allows it.",
+    question:
+      "For this case study, what exactly did your team do, what did the client’s team do, and what changed after launch?",
+    redFlag:
+      "Results with no baseline, such as “increased conversions”, or work the client’s in-house team mostly did.",
+  },
+  {
+    id: "team",
+    title: "Know who will actually do the work",
+    body: "Senior designers often run the pitch while junior staff or freelancers deliver the project. That can work well, but only if you know before you sign. Ask for names, roles, seniority, and how much of each person’s week your project gets.",
+    question:
+      "Who will work on our project day to day, how much of their week is ours, and will any of the work be subcontracted?",
+    redFlag:
+      "The agency cannot name the delivery team until after the contract is signed.",
+  },
+  {
+    id: "handoff",
+    title: "Agree scope, handoff and ownership in writing",
+    body: "Most disputes start with things nobody wrote down. The contract should list the deliverables (design files, prototypes, design system), the number of revision rounds, how developers are supported during build, and when ownership of the source files passes to you.",
+    question:
+      "What exactly do we receive at the end, who owns the source files, and how do you support our developers during build?",
+    redFlag:
+      "A fixed price with no defined deliverables or revision limits, or source files kept in the agency’s own account.",
   },
 ];
 

@@ -162,7 +162,7 @@ export default async function CategoryPage({ params }: PageProps) {
               value={
                 stats.medianRating !== undefined
                   ? stats.medianRating.toFixed(1)
-                  : "—"
+                  : "Not rated"
               }
               hint={
                 stats.rated > 0
@@ -173,7 +173,7 @@ export default async function CategoryPage({ params }: PageProps) {
             <StatTile
               icon={Users}
               label="Most common team size"
-              value={stats.topTeamSize?.label ?? "—"}
+              value={stats.topTeamSize?.label ?? "Not listed"}
               hint={
                 stats.topTeamSize
                   ? `${stats.topTeamSize.count} of ${stats.total}`
@@ -183,7 +183,7 @@ export default async function CategoryPage({ params }: PageProps) {
             <StatTile
               icon={MapPin}
               label="Top country"
-              value={stats.topCountry?.label ?? "—"}
+              value={stats.topCountry?.label ?? "Not listed"}
               hint={
                 stats.topCountry
                   ? `${stats.topCountry.count} of ${stats.total}`

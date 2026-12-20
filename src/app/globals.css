@@ -52,9 +52,9 @@
 
   --ring: #651fff;
 
-  /* Brand-violet band (hero, stats) — identical in both themes, never inverts. */
+  /* Brand-violet band (hero, stats): identical in both themes, never inverts. */
   --ink: #651fff;
-  /* Accent text on the violet band — identical in both themes (4.2:1, used ≥36px bold). */
+  /* Accent text on the violet band: identical in both themes (4.2:1, used ≥36px bold). */
   --ink-accent: #ffe3a3;
 
   --radius: 0.875rem;
@@ -104,7 +104,7 @@
 
   --ring: #a98bff;
 
-  /* Brand-violet band — identical in both themes, never inverts. */
+  /* Brand-violet band: identical in both themes, never inverts. */
   --ink: #651fff;
 
   --shadow-soft: 0 0 0 1px oklch(1 0 0 / 0.04), 0 1px 2px 0 rgb(0 0 0 / 0.4);
@@ -155,14 +155,14 @@
     system-ui, sans-serif;
 
   /*
-   * Type scale. Tailwind's default steps are the scale — no arbitrary sizes.
+   * Type scale. Tailwind's default steps are the scale: no arbitrary sizes.
    *   Inter (body):          xs 12 · sm 14 · base 16 · lg 18 · xl 20
    *   Space Grotesk (display, 600/700 only): xs 12 · lg 18 · 3xl 30 · 4xl 36 · 6xl 60
    * Letter-spacing by size: display (≥30px) -0.02em, body and small headings 0.
    */
   --tracking-display: -0.02em;
 
-  /* One easing for every CSS transition — the same curve Motion uses. */
+  /* One easing for every CSS transition: the same curve Motion uses. */
   --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 

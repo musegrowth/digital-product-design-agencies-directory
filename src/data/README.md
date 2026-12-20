@@ -1,7 +1,7 @@
 # Listicle content contract
 
 `listicles.json` is the **single source of truth** for every `/categories/[slug]`
-listicle page. Editing this file changes what renders — no component change, no
+listicle page. Editing this file changes what renders: no component change, no
 rebuild of UI code. Add an agency, reorder ranks, rename a service tag, publish a
 new sub-category: the page re-renders from the JSON.
 
@@ -34,7 +34,7 @@ The route slug **is** the sub-category slug: `/categories/ui-ux-design`.
 | `description` | string | Optional. |
 | `sub_categories` | `SubCategory[]` | **Required.** |
 
-## Sub-category — one listicle page
+## Sub-category: one listicle page
 
 | Field | Type | Notes |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ empty "Top 50" tab.
 
 ## Agency
 
-Only `agency_title` is required. Every other field degrades gracefully — a
+Only `agency_title` is required. Every other field degrades gracefully: a
 missing field hides its UI element rather than rendering an empty box.
 
 | Field | Type | Notes |
@@ -93,7 +93,7 @@ missing field hides its UI element rather than rendering an empty box.
 | `logo` | `{ initials, gradient, url }` | `url` is a square image, e.g. `"/logos/musemind.png"` in `public/logos/`. `gradient` is a Tailwind gradient pair, e.g. `"from-emerald-400 to-teal-600"`. `initials` defaults to the first letters of the name. |
 | `tagline` | string | Short line, currently used for search matching. |
 | `description` | string | The card paragraph. |
-| `location` | object or string | `{ city, state, state_code, country }`, or `"City, State"`. **`state` is what the Location filter groups on** — for non-US agencies put the region or country there. |
+| `location` | object or string | `{ city, state, state_code, country }`, or `"City, State"`. **`state` is what the Location filter groups on**: for non-US agencies put the region or country there. |
 | `team_size` | string | Display range, e.g. `"50 - 249"`. |
 | `team_size_bucket` | enum | `boutique \| small \| medium \| large \| enterprise`. If omitted it is derived from the first number in `team_size` (`<10` boutique, `<50` small, `<250` medium, `<1000` large, else enterprise). |
 | `founded` | number | Shown as "Est. 2019". |
@@ -109,7 +109,7 @@ missing field hides its UI element rather than rendering an empty box.
 | `clutch_url` | string | |
 | `designrush_url` | string | |
 
-### Platform icons — the active/inactive rule
+### Platform icons: the active/inactive rule
 
 The four `*_url` fields drive the icon row in the card footer:
 
@@ -122,18 +122,18 @@ Use `""` rather than deleting the key when you want the gap to be explicit.
 
 ---
 
-## Derived values — do not author these
+## Derived values: do not author these
 
 The sidebar counts are computed from the agency array on every render, so they
 can never drift from the content:
 
-* **Quick Stats → Verified** — agencies carrying the `verified` badge.
-* **Quick Stats → Agencies / Locations** — array length, distinct `location.state`.
-* **Team Size counts** — grouped by `team_size_bucket`; buckets with zero
+* **Quick Stats → Verified**: agencies carrying the `verified` badge.
+* **Quick Stats → Agencies / Locations**: array length, distinct `location.state`.
+* **Team Size counts**: grouped by `team_size_bucket`; buckets with zero
   agencies are hidden.
-* **Location counts** — grouped by `location.state`, sorted by count. The list
+* **Location counts**: grouped by `location.state`, sorted by count. The list
   collapses after eight entries.
-* **"Showing N agencies"** — the live filtered count.
+* **"Showing N agencies"**: the live filtered count.
 
 ## Categories not in this file
 

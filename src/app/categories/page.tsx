@@ -7,7 +7,7 @@ import { getFeaturedListicleAgencies } from "@/lib/listicle";
 import { serviceHref, servicesByGroup } from "@/lib/directory";
 import { PageHeader } from "@/components/layout/page-header";
 import { AgencyLogo } from "@/components/listicle/agency-card";
-import { CategoryCard } from "@/components/sections/categories-grid";
+import { CategoryCard } from "@/components/category-card";
 import { Button } from "@/components/ui/button";
 import { Container, Section } from "@/components/ui/container";
 

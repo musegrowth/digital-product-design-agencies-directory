@@ -165,13 +165,13 @@ export default async function AgencyPage({ params }: PageProps) {
           <StatTile
             icon={Trophy}
             label="Rank"
-            value={best ? `#${best.rank}` : "—"}
+            value={best ? `#${best.rank}` : "Unranked"}
             hint={best ? `of ${best.total} in ${best.name}` : undefined}
           />
           <StatTile
             icon={Star}
             label={`${agency.ratingSource ?? "Clutch"} rating`}
-            value={agency.rating !== undefined ? agency.rating.toFixed(1) : "—"}
+            value={agency.rating !== undefined ? agency.rating.toFixed(1) : "Not rated"}
             hint={
               agency.rating !== undefined
                 ? agency.reviews
@@ -183,13 +183,13 @@ export default async function AgencyPage({ params }: PageProps) {
           <StatTile
             icon={Users}
             label="Team size"
-            value={agency.teamSize || "—"}
+            value={agency.teamSize || "Not listed"}
             hint={agency.teamSize ? "people" : "Not published"}
           />
           <StatTile
             icon={CalendarDays}
             label="Founded"
-            value={agency.founded ? String(agency.founded) : "—"}
+            value={agency.founded ? String(agency.founded) : "Not listed"}
             hint={
               agency.founded
                 ? `${new Date().getFullYear() - agency.founded} years in business`

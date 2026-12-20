@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 
 import { Hero } from "@/components/sections/hero";
 import { SpottedIn } from "@/components/sections/spotted-in";
-import { CategoriesGrid } from "@/components/sections/categories-grid";
 import { Steps } from "@/components/sections/steps";
 import { FeaturedAgencies } from "@/components/sections/featured-agencies";
-import { Trust } from "@/components/sections/trust";
+import { HiringGuide } from "@/components/sections/hiring-guide";
 import { FAQ } from "@/components/sections/faq";
 import type { HeroSearchItem } from "@/components/sections/hero-search";
 import { categories } from "@/lib/data/categories";
@@ -49,9 +48,8 @@ export default function HomePage() {
       <Hero searchItems={buildSearchItems()} />
       <FeaturedAgencies />
       <SpottedIn />
-      <CategoriesGrid />
       <Steps />
-      <Trust />
+      <HiringGuide />
       <FAQ />
     </>
   );

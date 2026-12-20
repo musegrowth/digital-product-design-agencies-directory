@@ -18,7 +18,7 @@ import type {
 } from "./types";
 
 /* -------------------------------------------------------------------------- */
-/*  Registries — the only place a key is turned into UI copy                   */
+/*  Registries: the only place a key is turned into UI copy                   */
 /* -------------------------------------------------------------------------- */
 
 export const TEAM_SIZE_BUCKETS: {
@@ -81,7 +81,7 @@ const FALLBACK_GRADIENTS = [
 ];
 
 /* -------------------------------------------------------------------------- */
-/*  Field-level normalisers — every one tolerates missing/loose admin input    */
+/*  Field-level normalisers: every one tolerates missing/loose admin input    */
 /* -------------------------------------------------------------------------- */
 
 function initialsFrom(name: string): string {
@@ -226,7 +226,7 @@ export function normalizeAgency(raw: RawAgency, index: number): ListicleAgency {
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Facets — derived, never authored. Counts always reflect the JSON.          */
+/*  Facets: derived, never authored. Counts always reflect the JSON.          */
 /* -------------------------------------------------------------------------- */
 
 function countBy<T>(items: T[], pick: (item: T) => string[]): Map<string, number> {
@@ -283,11 +283,11 @@ function normalizeLists(
     description: list.description,
   }));
 
-  // Nothing published yet — a "Top 10" tab over an empty list is noise.
+  // Nothing published yet: a "Top 10" tab over an empty list is noise.
   if (total === 0) return normalized.filter((list) => list.limit === null);
 
   // Keep every tab up to and including the first one that covers the whole
-  // list — so 46 agencies still get a "Top 50" tab (it shows all 46), while a
+  // list: so 46 agencies still get a "Top 50" tab (it shows all 46), while a
   // 12-agency category stops at "Top 25" instead of offering three identical
   // views.
   // When an unlimited tab already shows every agency, a capped tab that would

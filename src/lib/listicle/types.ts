@@ -127,12 +127,12 @@ export type ListicleFile = {
 };
 
 /* -------------------------------------------------------------------------- */
-/*  Normalised (view) model — what components actually consume                 */
+/*  Normalised (view) model: what components actually consume                 */
 /* -------------------------------------------------------------------------- */
 
 export type AgencyLocation = {
   city: string;
-  /** State / province / region — this is the Location facet label. */
+  /** State / province / region: this is the Location facet label. */
   state: string;
   stateCode: string;
   country: string;

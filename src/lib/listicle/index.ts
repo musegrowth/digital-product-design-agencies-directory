@@ -41,7 +41,7 @@ function withProfileRoutes(listicle: Listicle): Listicle {
 }
 
 const bySlug = new Map<string, Listicle>();
-/** Slugs explicitly unpublished in the JSON — these must not fall back to legacy. */
+/** Slugs explicitly unpublished in the JSON: these must not fall back to legacy. */
 const draftSlugs = new Set<string>();
 
 for (const category of file.categories ?? []) {
