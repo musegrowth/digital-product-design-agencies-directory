@@ -1,0 +1,516 @@
+{
+  "_docs": "./README.md",
+  "version": "2.0.0",
+  "updated": "2026-12-20",
+  "defaults": {
+    "lists": [
+      {
+        "key": "top-lists",
+        "label": "Full ranking",
+        "limit": null
+      },
+      {
+        "key": "top-10",
+        "label": "Top 10",
+        "limit": 10
+      },
+      {
+        "key": "top-25",
+        "label": "Top 25",
+        "limit": 25
+      },
+      {
+        "key": "top-50",
+        "label": "Top 50",
+        "limit": 50
+      }
+    ],
+    "summarize_prompt": "Read the page at {{URL}} and summarise it for me: which UI/UX design agencies rank highest and what each is known for, the criteria and weightings behind the ranking, typical team sizes, hourly rates, and minimum project values, and the checks I should make before shortlisting a design partner: portfolio depth in my product type, research process, design system experience, accessibility practice, and how they hand off to engineering."
+  },
+  "categories": [
+    {
+      "slug": "ui-ux-design",
+      "name": "UI/UX Design",
+      "description": "Core interface and experience design disciplines.",
+      "sub_categories": [
+        {
+          "slug": "ui-ux-design",
+          "name": "UI/UX Design",
+          "flag": "featured",
+          "meta_title": "Top UI/UX Design Agencies (2026)",
+          "meta_description": "Compare the top UI/UX design agencies, ranked on portfolio quality, verified client evidence, and design process. Human-curated, never pay-to-play.",
+          "heading": "Top UI/UX Design Agencies",
+          "subheading": "Research-led design partners for web, mobile, and SaaS products, scored on portfolio quality, client evidence, and process, never on paid placement.",
+          "description": "UI/UX design agencies take a product from research and information architecture to high-fidelity interfaces, prototypes, and a design system engineering can build from. Every agency in this ranking is reviewed by a human editor against the same published criteria before it appears here.",
+          "readme": {
+            "title": "About UI/UX design agencies",
+            "summary": "A UI/UX design agency researches how people use a product, structures what they need, and designs the interface they see. The best ones show the reasoning behind each screen, not just the final visuals.",
+            "sections": [
+              {
+                "heading": "What a UI/UX agency delivers",
+                "body": "Most engagements cover some or all of the product design lifecycle. Ask which of these are in scope before comparing quotes, because a price that looks low often leaves out research or handoff.",
+                "bullets": [
+                  "User research: interviews, usability tests, and analytics review",
+                  "Information architecture, user flows, and wireframes",
+                  "High-fidelity UI design and interactive prototypes",
+                  "A design system with components, tokens, and documentation",
+                  "Developer handoff, design QA, and post-launch iteration"
+                ]
+              },
+              {
+                "heading": "How to evaluate a portfolio",
+                "body": "Look for case studies that explain the problem, the research, the options considered, and the measured outcome. A gallery of polished screens tells you about visual skill; a case study tells you how the team will work on your product.",
+                "bullets": [
+                  "Work in your product type: SaaS, mobile, eCommerce, or enterprise",
+                  "Evidence of research shaping decisions, not only visual polish",
+                  "Accessibility considered from the start, ideally against WCAG 2.2",
+                  "Outcomes with numbers: conversion, activation, task success, or support load"
+                ]
+              },
+              {
+                "heading": "Typical engagement models",
+                "body": "Fixed-scope projects suit a defined redesign or a new product launch. Monthly retainers or embedded designers suit ongoing product work. Design sprints of one to two weeks suit a single, high-stakes product question."
+              }
+            ]
+          },
+          "faqs": [
+            {
+              "question": "What does a UI/UX design agency do?",
+              "answer": "A UI/UX design agency researches your users, structures the product's flows and content, and designs the interface and interactions. Most also produce a design system and support engineering during the build."
+            },
+            {
+              "question": "How much does it cost to hire a UI/UX design agency?",
+              "answer": "Rates vary widely by region and seniority, from roughly $25 to over $200 per hour. A focused website redesign often starts around $10,000, while a full product design engagement with research and a design system commonly runs $50,000 or more."
+            },
+            {
+              "question": "How long does a UI/UX design project take?",
+              "answer": "A landing page or small site can take two to four weeks. A new product or a full redesign with research usually takes two to four months, and design systems are often built in phases alongside product work."
+            },
+            {
+              "question": "What is the difference between UI and UX design?",
+              "answer": "UX design decides how a product works: the flows, structure, and steps a person takes. UI design decides how it looks and feels: layout, typography, colour, and components. Most agencies offer both, but some specialise in one."
+            },
+            {
+              "question": "How are the agencies on this page ranked?",
+              "answer": "Each agency is scored on portfolio and case study quality, verified client evidence, design process and research depth, specialisation in the category, and responsiveness. The weightings are published on our methodology page, and no agency can pay to change its position."
+            }
+          ],
+          "agencies": [
+            {
+              "slug": "musemind",
+              "agency_title": "Musemind",
+              "rank": 1,
+              "logo": {
+                "initials": "M",
+                "gradient": "from-blue-600 to-indigo-800",
+                "url": "/logos/musemind.png"
+              },
+              "tagline": "Product design and development company",
+              "description": "Dubai-headquartered product design and development company with studios in Berlin, London, New York, Riyadh and Dhaka. Designs SaaS, mobile and web products end to end, from UX strategy to build, for clients including Visa, Microsoft, Revolut and Telenor.",
+              "location": {
+                "city": "Dubai",
+                "state": "Dubai",
+                "country": "United Arab Emirates"
+              },
+              "team_size": "50 - 249",
+              "founded": 2021,
+              "min_project": "$10,000+",
+              "hourly_rate": "$50 - $99/hr",
+              "rating": 4.9,
+              "reviews": 50,
+              "rating_source": "Clutch",
+              "badges": [],
+              "services": [
+                "UI/UX Design",
+                "Product Design",
+                "SaaS UI/UX",
+                "Mobile App Design",
+                "Website Design",
+                "UX Strategy",
+                "Brand Design",
+                "Webflow Development"
+              ],
+              "industries": [
+                "Fintech",
+                "Finance & Banking",
+                "Healthcare",
+                "Real Estate",
+                "Travel & Hospitality",
+                "Telecom",
+                "Logistics",
+                "Automotive"
+              ],
+              "highlights": [
+                "Clients include Visa, Microsoft, Revolut and Telenor",
+                "Offices across the Middle East, Europe, the US and South Asia"
+              ],
+              "website_url": "https://www.musemind.com",
+              "linkedin_url": "https://www.linkedin.com/company/musemind-agency",
+              "clutch_url": "https://clutch.co/profile/musemind",
+              "designrush_url": "https://www.designrush.com/agency/profile/musemind"
+            },
+            {
+              "slug": "clay",
+              "agency_title": "Clay",
+              "rank": 2,
+              "logo": {
+                "initials": "C",
+                "gradient": "from-slate-600 to-slate-800",
+                "url": "/logos/clay.png"
+              },
+              "tagline": "Branding and UX design agency",
+              "description": "San Francisco branding and UX design agency with teams in New York, Austin, Denver, Lisbon and Belgrade. Combines brand, digital product and website work for companies such as Slack, Coinbase, Snapchat and Stripe.",
+              "location": {
+                "city": "San Francisco",
+                "state": "California",
+                "state_code": "CA",
+                "country": "United States"
+              },
+              "team_size": "50 - 99",
+              "team_size_bucket": "medium",
+              "badges": [],
+              "services": [
+                "UX Design",
+                "UI Design",
+                "Branding",
+                "Design Systems",
+                "User Research",
+                "Website Design",
+                "Motion Design",
+                "Web Development"
+              ],
+              "industries": [
+                "Fintech",
+                "Crypto & Web3",
+                "Enterprise",
+                "Ecommerce",
+                "Consumer"
+              ],
+              "highlights": [
+                "78 team members",
+                "Clients include Slack, Coinbase, Snapchat and Stripe"
+              ],
+              "website_url": "https://clay.global",
+              "linkedin_url": "",
+              "clutch_url": "",
+              "designrush_url": ""
+            },
+            {
+              "slug": "ramotion",
+              "agency_title": "Ramotion",
+              "rank": 3,
+              "tagline": "Product and brand design agency",
+              "description": "San Francisco product and brand design agency working since 2009, with teams in Los Angeles and New York. Designs brands, websites, apps and design systems for companies including Stripe, Mozilla, Okta and Turo.",
+              "location": {
+                "city": "San Francisco",
+                "state": "California",
+                "state_code": "CA",
+                "country": "United States"
+              },
+              "team_size": "70",
+              "founded": 2009,
+              "rating": 4.9,
+              "reviews": 29,
+              "rating_source": "Clutch",
+              "services": [
+                "UI/UX Design",
+                "Branding",
+                "Web Design",
+                "App Design",
+                "Design Systems",
+                "Brand Strategy",
+                "Motion Design"
+              ],
+              "industries": [
+                "SaaS",
+                "Enterprise",
+                "Technology"
+              ],
+              "website_url": "https://www.ramotion.com",
+              "linkedin_url": "https://www.linkedin.com/company/ramotion/",
+              "clutch_url": "https://clutch.co/profile/ramotion",
+              "designrush_url": "",
+              "badges": [],
+              "logo": {
+                "initials": "R",
+                "url": "/logos/ramotion.png"
+              }
+            },
+            {
+              "slug": "halo-lab",
+              "agency_title": "Halo Lab",
+              "rank": 4,
+              "tagline": "Design and tech agency",
+              "description": "Design and development agency founded in 2013, with offices in Warsaw and Boston and a team of 120+ specialists. Works on UI/UX, websites and branding for clients such as Nokia, Roche and Medela.",
+              "location": {
+                "city": "Warsaw",
+                "state": "Poland",
+                "country": "Poland"
+              },
+              "team_size": "120+",
+              "founded": 2013,
+              "rating": 4.9,
+              "reviews": 101,
+              "rating_source": "Clutch",
+              "services": [
+                "UI/UX Design",
+                "Web Design",
+                "Branding",
+                "Mobile App Design",
+                "Landing Page Design",
+                "Webflow Development"
+              ],
+              "industries": [
+                "Healthcare",
+                "Finance & Banking",
+                "Technology"
+              ],
+              "website_url": "https://www.halo-lab.com",
+              "linkedin_url": "https://www.linkedin.com/company/halolabteam",
+              "clutch_url": "https://clutch.co/profile/halo-lab",
+              "designrush_url": "",
+              "badges": [],
+              "logo": {
+                "initials": "H",
+                "url": "/logos/halo-lab.webp"
+              }
+            },
+            {
+              "slug": "eleken",
+              "agency_title": "Eleken",
+              "rank": 5,
+              "tagline": "UI/UX design agency for B2B SaaS",
+              "description": "Kyiv-based UI/UX design agency focused on B2B SaaS, founded in 2015 with a 100+ person distributed team. Handles product redesigns, MVP design, UX audits and design systems for companies like TextMagic and Zaplify.",
+              "location": {
+                "city": "Kyiv",
+                "state": "Ukraine",
+                "country": "Ukraine"
+              },
+              "team_size": "100+",
+              "founded": 2015,
+              "rating": 4.9,
+              "reviews": 133,
+              "rating_source": "Clutch",
+              "services": [
+                "UI/UX Design",
+                "SaaS Product Design",
+                "Product Redesign",
+                "MVP Design",
+                "UX Audit",
+                "Design Systems",
+                "Team Extension"
+              ],
+              "industries": [
+                "SaaS",
+                "B2B"
+              ],
+              "website_url": "https://www.eleken.co",
+              "linkedin_url": "https://www.linkedin.com/company/eleken/",
+              "clutch_url": "https://clutch.co/profile/eleken",
+              "designrush_url": "",
+              "badges": [],
+              "logo": {
+                "initials": "E",
+                "url": "/logos/eleken.png"
+              }
+            },
+            {
+              "slug": "fantasy",
+              "agency_title": "Fantasy",
+              "rank": 6,
+              "tagline": "AI-native digital product design agency",
+              "description": "New York design agency, in business since 1999, that designs digital products, brand experiences and AI systems. Its work includes projects for Nike, Salesforce, BNY, Priceline and Royal Caribbean.",
+              "location": {
+                "city": "New York",
+                "state": "New York",
+                "state_code": "NY",
+                "country": "United States"
+              },
+              "team_size": "50 - 249",
+              "founded": 1999,
+              "services": [
+                "Digital Product Design",
+                "Brand & Identity",
+                "UX Strategy",
+                "User Research",
+                "AI Product Design",
+                "Web Development"
+              ],
+              "industries": [
+                "Consumer",
+                "Finance & Banking",
+                "Travel & Hospitality"
+              ],
+              "website_url": "https://fantasy.co",
+              "linkedin_url": "https://www.linkedin.com/company/fantasy/",
+              "clutch_url": "https://clutch.co/profile/fantasy",
+              "designrush_url": "",
+              "badges": [],
+              "logo": {
+                "initials": "F",
+                "url": "/logos/fantasy.svg"
+              }
+            },
+            {
+              "slug": "ustwo",
+              "agency_title": "ustwo",
+              "rank": 7,
+              "tagline": "Digital product studio",
+              "description": "Employee-owned digital product studio founded in London in 2004, with studios in Malmö, Lisbon and New York. Designs and builds products and services for Google, HSBC, Samsung, Peloton and L'Oréal.",
+              "location": {
+                "city": "London",
+                "state": "United Kingdom",
+                "country": "United Kingdom"
+              },
+              "founded": 2004,
+              "services": [
+                "Digital Product Design",
+                "Service Design",
+                "UX Research",
+                "Prototyping",
+                "Motion Design",
+                "Product Development"
+              ],
+              "industries": [
+                "Finance & Banking",
+                "Consumer",
+                "Telecom",
+                "Healthcare"
+              ],
+              "website_url": "https://www.ustwo.com",
+              "linkedin_url": "https://www.linkedin.com/company/ustwo-",
+              "clutch_url": "",
+              "designrush_url": "",
+              "badges": [],
+              "logo": {
+                "initials": "u",
+                "url": "/logos/ustwo.png"
+              }
+            },
+            {
+              "slug": "fuselab-creative",
+              "agency_title": "Fuselab Creative",
+              "rank": 8,
+              "tagline": "UI/UX design for data-heavy and AI products",
+              "description": "UI/UX agency founded in 2017 in McLean, Virginia, specialising in interfaces for data-heavy and AI products. Clients include NASA, NIH, Uber, EY and Google.",
+              "location": {
+                "city": "McLean",
+                "state": "Virginia",
+                "state_code": "VA",
+                "country": "United States"
+              },
+              "team_size": "10 - 49",
+              "founded": 2017,
+              "rating": 5,
+              "reviews": 16,
+              "rating_source": "Clutch",
+              "services": [
+                "Digital Product Design",
+                "UI Design",
+                "UX Design",
+                "Dashboard Design",
+                "Data Visualization",
+                "Design Systems",
+                "UX Research"
+              ],
+              "industries": [
+                "Government",
+                "Healthcare",
+                "Enterprise"
+              ],
+              "website_url": "https://fuselabcreative.com",
+              "linkedin_url": "https://www.linkedin.com/company/fuselab-creative/",
+              "clutch_url": "https://clutch.co/profile/fuselab-creative",
+              "designrush_url": "",
+              "badges": [],
+              "logo": {
+                "initials": "F",
+                "url": "/logos/fuselab-creative.png"
+              }
+            },
+            {
+              "slug": "phenomenon-studio",
+              "agency_title": "Phenomenon Studio",
+              "rank": 9,
+              "tagline": "Product design and development agency",
+              "description": "Design and engineering partner for scaling and regulated companies, founded in 2019 with 90+ people across the US, Canada and Europe. Designs web and mobile products, brands and redesigns for companies like Isora and KlickEx.",
+              "location": {
+                "city": "Dover",
+                "state": "Delaware",
+                "state_code": "DE",
+                "country": "United States"
+              },
+              "team_size": "90+",
+              "founded": 2019,
+              "rating": 5,
+              "reviews": 56,
+              "rating_source": "Clutch",
+              "services": [
+                "Web App Design",
+                "Mobile App Design",
+                "Website Design",
+                "Branding & Identity",
+                "UX Audit",
+                "Product Discovery",
+                "Website Redesign"
+              ],
+              "industries": [
+                "Fintech",
+                "SaaS",
+                "AI"
+              ],
+              "website_url": "https://phenomenonstudio.com",
+              "linkedin_url": "https://www.linkedin.com/company/phenomenonstudio/",
+              "clutch_url": "https://clutch.co/profile/phenomenon-studio",
+              "designrush_url": "https://www.designrush.com/agency/profile/phenomenon-studio",
+              "badges": [],
+              "logo": {
+                "initials": "P",
+                "url": "/logos/phenomenon-studio.png"
+              }
+            },
+            {
+              "slug": "cieden",
+              "agency_title": "Cieden",
+              "rank": 10,
+              "tagline": "UI/UX design company for product-led teams",
+              "description": "Remote-first UI/UX design company with roots in Lviv and teams across Europe and North America. Provides UX strategy, audits and dedicated design teams for product companies such as Apollo.io and Blizzard.",
+              "location": {
+                "city": "Lviv",
+                "state": "Ukraine",
+                "country": "Ukraine"
+              },
+              "team_size": "50",
+              "founded": 2016,
+              "rating": 4.9,
+              "reviews": 46,
+              "rating_source": "Clutch",
+              "services": [
+                "UI/UX Design",
+                "UX Strategy",
+                "UX Consulting",
+                "UX Audit",
+                "AI Prototyping",
+                "Dedicated Design Team"
+              ],
+              "industries": [
+                "SaaS",
+                "B2B",
+                "Gaming"
+              ],
+              "website_url": "https://cieden.com",
+              "linkedin_url": "",
+              "clutch_url": "https://clutch.co/profile/cieden",
+              "designrush_url": "",
+              "badges": [],
+              "logo": {
+                "initials": "C",
+                "url": "/logos/cieden.png"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

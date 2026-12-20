@@ -1,0 +1,420 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* -------------------------------------------------------------------------- */
+/*  Design tokens                                                             */
+/* -------------------------------------------------------------------------- */
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.17 0.012 285);
+
+  --surface: oklch(0.981 0.005 285);
+  --surface-2: oklch(0.963 0.007 285);
+  --elevated: oklch(1 0 0);
+
+  --muted: oklch(0.966 0.006 285);
+  --muted-foreground: oklch(0.525 0.012 285);
+
+  --border: oklch(0.912 0.008 285);
+  --border-strong: oklch(0.855 0.01 285);
+  /* Form-control boundary: 3:1 against background and surface (WCAG 1.4.11). */
+  --input: oklch(0.64 0.012 285);
+
+  /* Brand palette: violet #651FFF carries the brand, orange #FF9102 is
+     reserved for the main call to action. White on the violet is 6.6:1. */
+  --primary: #651fff;
+  --primary-foreground: #ffffff;
+
+  --cta: #ff9102;
+  --cta-hover: #f28400;
+  --cta-foreground: #ffffff;
+  /* Orange tag: dark orange text on a pale orange fill (6:1). */
+  --cta-soft: oklch(0.965 0.04 75);
+  --cta-soft-foreground: #9a4a00;
+
+  --accent: #651fff;
+  /* Text on a solid accent fill (6.6:1). Text on accent-soft uses accent-soft-foreground. */
+  --accent-foreground: #ffffff;
+  --accent-soft: oklch(0.955 0.03 292);
+  /* Text and icons on an accent-soft fill. */
+  --accent-soft-foreground: oklch(0.42 0.22 290);
+  --accent-strong: #5212e6;
+
+  --brand: oklch(0.525 0.08 202);
+  --brand-soft: oklch(0.955 0.028 202);
+
+  --success: oklch(0.53 0.14 150);
+  --success-soft: oklch(0.958 0.04 150);
+
+  --danger: oklch(0.577 0.245 27.325);
+
+  --ring: #651fff;
+
+  /* Brand-violet band (hero, stats) — identical in both themes, never inverts. */
+  --ink: #651fff;
+  /* Accent text on the violet band — identical in both themes (4.2:1, used ≥36px bold). */
+  --ink-accent: #ffe3a3;
+
+  --radius: 0.875rem;
+
+  --shadow-soft: 0 1px 2px 0 rgb(22 12 44 / 0.04), 0 1px 3px 0 rgb(22 12 44 / 0.04);
+  --shadow-card: 0 1px 2px rgb(22 12 44 / 0.04), 0 12px 32px -12px rgb(22 12 44 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(22 12 44 / 0.05), 0 24px 48px -20px rgb(22 12 44 / 0.22);
+}
+
+.dark {
+  --background: oklch(0.16 0.012 285);
+  --foreground: oklch(0.965 0.006 285);
+
+  --surface: oklch(0.196 0.011 285);
+  --surface-2: oklch(0.226 0.012 285);
+  --elevated: oklch(0.212 0.011 285);
+
+  --muted: oklch(0.246 0.012 285);
+  --muted-foreground: oklch(0.78 0.012 285);
+
+  --border: oklch(0.97 0.01 285 / 0.1);
+  --border-strong: oklch(0.97 0.01 285 / 0.18);
+  --input: oklch(0.53 0.012 285);
+
+  --primary: #651fff;
+  --primary-foreground: #ffffff;
+
+  --cta: #ff9102;
+  --cta-hover: #ff9d26;
+  --cta-foreground: #ffffff;
+  --cta-soft: oklch(0.3 0.06 60);
+  --cta-soft-foreground: #ffb866;
+
+  --accent: #a98bff;
+  --accent-foreground: oklch(0.18 0.06 290);
+  --accent-soft: oklch(0.3 0.1 290);
+  --accent-soft-foreground: #cbbcff;
+  --accent-strong: #bea9ff;
+
+  --brand: oklch(0.76 0.1 202);
+  --brand-soft: oklch(0.3 0.05 202);
+
+  --success: oklch(0.79 0.15 150);
+  --success-soft: oklch(0.295 0.055 150);
+
+  --danger: oklch(0.704 0.191 22.216);
+
+  --ring: #a98bff;
+
+  /* Brand-violet band — identical in both themes, never inverts. */
+  --ink: #651fff;
+
+  --shadow-soft: 0 0 0 1px oklch(1 0 0 / 0.04), 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --shadow-card: 0 0 0 1px oklch(1 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.4),
+    0 16px 40px -16px rgb(0 0 0 / 0.6);
+  --shadow-lift: 0 0 0 1px oklch(1 0 0 / 0.1), 0 2px 6px rgb(0 0 0 / 0.5),
+    0 28px 56px -24px rgb(0 0 0 / 0.75);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Theme mapping                                                             */
+/* -------------------------------------------------------------------------- */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-elevated: var(--elevated);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-cta-foreground: var(--cta-foreground);
+  --color-cta-soft: var(--cta-soft);
+  --color-cta-soft-foreground: var(--cta-soft-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-foreground: var(--accent-soft-foreground);
+  --color-accent-strong: var(--accent-strong);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-ink-accent: var(--ink-accent);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
+
+  /*
+   * Type scale. Tailwind's default steps are the scale — no arbitrary sizes.
+   *   Inter (body):          xs 12 · sm 14 · base 16 · lg 18 · xl 20
+   *   Space Grotesk (display, 600/700 only): xs 12 · lg 18 · 3xl 30 · 4xl 36 · 6xl 60
+   * Letter-spacing by size: display (≥30px) -0.02em, body and small headings 0.
+   */
+  --tracking-display: -0.02em;
+
+  /* One easing for every CSS transition — the same curve Motion uses. */
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.25rem);
+  --radius-2xl: calc(var(--radius) + 0.625rem);
+  --radius-3xl: calc(var(--radius) + 1.125rem);
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-card: var(--shadow-card);
+  --shadow-lift: var(--shadow-lift);
+
+  --animate-marquee: marquee 42s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 42s linear infinite;
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 4s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.6s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes marquee-reverse {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+  @keyframes pulse-glow {
+    0%,
+    100% {
+      opacity: 0.45;
+    }
+    50% {
+      opacity: 0.9;
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Base                                                                      */
+/* -------------------------------------------------------------------------- */
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-position: from-font;
+    text-decoration-thickness: from-font;
+  }
+
+  /* Icon strokes: 1.5px rendered at every icon size, so weight matches text. */
+  .lucide {
+    stroke-width: 1.5;
+    flex-shrink: 0;
+  }
+  .lucide * {
+    vector-effect: non-scaling-stroke;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--accent) 32%, transparent);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--muted-foreground) 30%, transparent);
+    border-radius: 999px;
+    border: 3px solid var(--background);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklab, var(--muted-foreground) 55%, transparent);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Utilities                                                                 */
+/* -------------------------------------------------------------------------- */
+
+@utility text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--foreground) 0%,
+    var(--foreground) 42%,
+    color-mix(in oklab, var(--accent) 85%, var(--foreground)) 68%,
+    var(--foreground) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Eyebrows and uppercase labels: Space Grotesk 12px. */
+@utility text-overline {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@utility surface-card {
+  background-color: var(--elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-soft);
+}
+
+@utility grid-pattern {
+  background-image: linear-gradient(
+      to right,
+      color-mix(in oklab, var(--foreground) 6%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--foreground) 6%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 56px 56px;
+}
+
+@utility dot-pattern {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--foreground) 12%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+}
+
+@utility mask-fade-x {
+  --mask-x: linear-gradient(
+    to right,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+  -webkit-mask-image: var(--mask-x);
+  mask-image: var(--mask-x);
+}
+
+@utility mask-fade-b {
+  --mask-b: linear-gradient(to bottom, black 55%, transparent 100%);
+  -webkit-mask-image: var(--mask-b);
+  mask-image: var(--mask-b);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Page-header halftone: a slow drift and breath, compositor-only (transform +
+   opacity). Off for anyone who prefers reduced motion. */
+@keyframes halftone-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(-1.25rem, 0.75rem, 0) scale(1.03);
+    opacity: 0.7;
+  }
+}
+
+.halftone-float {
+  transform-origin: 80% 20%;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .halftone-float {
+    animation: halftone-float 16s ease-in-out infinite;
+  }
+}
