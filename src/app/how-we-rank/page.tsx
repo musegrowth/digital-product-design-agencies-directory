@@ -41,18 +41,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
 /*  Building blocks                                                           */
 /* -------------------------------------------------------------------------- */
 
-/** The page's one loud element: a large orange figure with a plain label under it. */
-function Figure({ value, label }: { value: string; label: string }) {
-  return (
-    <p className="flex flex-col">
-      <span className="font-display text-8xl font-normal leading-[0.85] tracking-[-0.05em] tabular-nums text-accent sm:text-9xl">
-        {value}
-      </span>
-      <span className="mt-4 max-w-[16rem] text-lg leading-snug text-foreground">{label}</span>
-    </p>
-  );
-}
-
 /** A paragraph that starts dark and fades to grey: the first clause is the point, the rest is support. */
 function Lead({ lead, rest, className }: { lead: string; rest?: string; className?: string }) {
   return (
@@ -382,33 +370,25 @@ export default function HowWeRankPage() {
             </ol>
           </nav>
 
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-3">
-              <Figure value={String(totalPoints)} label="Points in every agency’s score" />
-            </div>
+          <h1 className="max-w-6xl text-balance text-5xl font-medium leading-[1.02] tracking-[-0.035em] text-foreground sm:text-6xl">
+            How we rank digital product design agencies
+          </h1>
 
-            <div className="lg:col-span-9 lg:col-start-4">
-              <h1 className="max-w-5xl text-5xl font-medium leading-[1.02] tracking-[-0.035em] text-foreground sm:text-6xl">
-                How we rank digital product design agencies
-              </h1>
-              <Lead
-                className="mt-6 max-w-3xl"
-                lead={`Every agency is scored on ${pillars.length} pillars, from evidence we can check ourselves.`}
-                rest="Listing is free, no position can be bought, and the same rubric applies to every studio and every specialism. If we cannot verify something, it does not count."
-              />
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-                <Button asChild size="lg">
-                  <Link href="/categories/services">
-                    See the rankings
-                    <ArrowRight />
-                  </Link>
-                </Button>
-                <p className="text-sm text-muted-foreground">
-                  Updated {formatDate(methodologyUpdated)} by the editorial team
-                </p>
-              </div>
-            </div>
-
+          <Lead
+            className="mt-6 max-w-3xl"
+            lead={`Every agency is scored on ${pillars.length} pillars, from evidence we can check ourselves.`}
+            rest="Listing is free, no position can be bought, and the same rubric applies to every studio and every specialism. If we cannot verify something, it does not count."
+          />
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <Button asChild size="lg">
+              <Link href="/categories/services">
+                See the rankings
+                <ArrowRight />
+              </Link>
+            </Button>
+            <p className="text-sm text-muted-foreground">
+              Updated {formatDate(methodologyUpdated)} by the editorial team
+            </p>
           </div>
 
           {/* Contents */}

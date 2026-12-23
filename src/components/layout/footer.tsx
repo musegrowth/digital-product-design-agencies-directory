@@ -3,31 +3,19 @@ import Link from "next/link";
 import { footerNav, siteConfig } from "@/lib/data/site";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/ui/logo";
-import { NewsletterForm } from "@/components/layout/newsletter-form";
 
 export function Footer() {
   return (
     <footer className="relative border-t border-border bg-surface">
       <Container size="wide" className="py-14 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,2fr)]">
-          {/* Brand + newsletter */}
+          {/* Brand */}
           <div className="flex flex-col gap-6">
             <Logo />
             <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
               The curated directory of digital product design agencies, ranked on
               portfolio quality, verified client evidence, and a public method.
             </p>
-
-            <div className="max-w-sm">
-              <p className="text-sm font-medium text-foreground">
-                Monthly design-hiring brief
-              </p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                New rankings, verification updates, and design pricing
-                benchmarks. No spam.
-              </p>
-              <NewsletterForm />
-            </div>
           </div>
 
           {/* Link columns */}

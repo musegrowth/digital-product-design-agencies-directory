@@ -58,31 +58,37 @@ export function PageHeader({
           </nav>
         ) : null}
 
-        <div
+        {/* The heading gets the full width; buttons sit beside the description, not the heading. */}
+        <h1
           className={cn(
-            "flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between",
-            align === "center" && "items-center text-center lg:flex-col lg:items-center",
+            "max-w-6xl text-balance text-4xl font-bold leading-[1.1] tracking-display lg:text-6xl",
+            align === "center" && "mx-auto text-center",
           )}
         >
-          <div className={cn("max-w-3xl", align === "center" && "mx-auto")}>
+          {title}
+        </h1>
 
-            <h1 className="text-balance text-4xl font-bold leading-[1.1] tracking-display lg:text-6xl">
-              {title}
-            </h1>
-
+        {description || actions ? (
+          <div
+            className={cn(
+              "mt-6 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between",
+              align === "center" && "items-center text-center lg:flex-col lg:items-center",
+            )}
+          >
             {description ? (
-              <p className="mt-5 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
+              <p
+                className={cn(
+                  "max-w-3xl text-pretty text-lg leading-relaxed text-muted-foreground",
+                  align === "center" && "mx-auto",
+                )}
+              >
                 {description}
               </p>
             ) : null}
-          </div>
 
-          {actions ? (
-            <div className="flex shrink-0 flex-wrap gap-3">
-              {actions}
-            </div>
-          ) : null}
-        </div>
+            {actions ? <div className="flex shrink-0 flex-wrap gap-3">{actions}</div> : null}
+          </div>
+        ) : null}
 
         {children ? <div className="mt-10">{children}</div> : null}
       </Container>

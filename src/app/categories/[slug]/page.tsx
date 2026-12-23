@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  ArrowRight,
   BadgeCheck,
   Building2,
   CalendarDays,
@@ -27,7 +25,6 @@ import { RelatedListicles } from "@/components/listicle/related-listicles";
 import { SummarizeWithChatGPT } from "@/components/listicle/summarize-with-chatgpt";
 import { CTA } from "@/components/sections/cta";
 import { FAQ } from "@/components/sections/faq";
-import { Button } from "@/components/ui/button";
 import { Container, Section } from "@/components/ui/container";
 import { StatTile } from "@/components/stat-tile";
 
@@ -127,19 +124,6 @@ export default async function CategoryPage({ params }: PageProps) {
           { label: listicle.name },
         ]}
         className="pb-10 sm:pb-12"
-        actions={
-          <>
-            <Button asChild size="lg">
-              <Link href="/submit-project">
-                Get matched
-                <ArrowRight />
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="outline">
-              <Link href="/how-we-rank">How we rank</Link>
-            </Button>
-          </>
-        }
       >
         {stats.total > 0 ? (
           <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">

@@ -202,7 +202,7 @@ export function AgenciesBrowser({ agencies }: { agencies: ListicleAgency[] }) {
         />
       </div>
 
-      <div className="mt-6 flex items-center justify-between gap-4">
+      <div className="mt-8 flex items-center justify-between gap-4">
         <p role="status" className="text-sm text-muted-foreground">
           Showing{" "}
           <span className="font-semibold text-foreground">{shown.length}</span>{" "}
@@ -221,7 +221,7 @@ export function AgenciesBrowser({ agencies }: { agencies: ListicleAgency[] }) {
       </div>
 
       {shown.length > 0 ? (
-        <ol className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <ol className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
           {shown.map((agency) => (
             <li key={agency.slug} className="h-full">
               <ListicleAgencyCard agency={agency} />

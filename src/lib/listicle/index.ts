@@ -2,6 +2,7 @@ import listicleFile from "@/data/listicles.json";
 
 import { slugify } from "@/lib/utils";
 import { categories } from "@/lib/data/categories";
+import { rankingYear } from "@/lib/data/site";
 import { normalizeListicle } from "./normalize";
 import type {
   Listicle,
@@ -61,9 +62,9 @@ function placeholderListicle(slug: string): Listicle | undefined {
       slug: category.slug,
       name: category.name,
       flag: "published",
-      meta_title: `Top ${category.name} Agencies`,
+      meta_title: `Top ${category.name} Agencies in ${rankingYear}`,
       meta_description: `${category.description} Verified rankings for this category publish soon.`,
-      heading: `Top ${category.name} Agencies`,
+      heading: `Top ${category.name} Agencies in ${rankingYear}`,
       description: category.description,
     },
     defaults,

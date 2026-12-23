@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 
 import { Container } from "@/components/ui/container";
+import { rankingYear } from "@/lib/data/site";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -31,7 +32,7 @@ export function Hero() {
             variants={item}
             className="max-w-4xl text-balance text-4xl font-bold leading-[1.1] tracking-display sm:text-6xl"
           >
-            Find the top{" "}
+            Top{" "}
             <span className="relative inline-block">
               <span className="font-serif font-normal italic tracking-normal">
                 digital product
@@ -54,7 +55,7 @@ export function Hero() {
                 />
               </svg>
             </span>{" "}
-            design agencies
+            design agencies in {rankingYear}
           </motion.h1>
 
           <motion.p

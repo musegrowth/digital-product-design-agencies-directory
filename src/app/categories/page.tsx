@@ -11,7 +11,6 @@ import { CategoryCard } from "@/components/category-card";
 import { Button } from "@/components/ui/button";
 import { Container, Section } from "@/components/ui/container";
 
-
 export const metadata = pageMetadata({
   title: "Design Agency Categories",
   description:
@@ -34,45 +33,51 @@ export default function DirectoryPage() {
         title="Digital Product Design Agency Categories"
         description={`Every design category on one page. ${categories.length} services, each with its own ranking, and every ranked agency one click away.`}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Categories" }]}
-        actions={
-          <Button asChild size="lg" variant="outline">
+      >
+        {/* Group shortcuts on the left, the full service list on the right of the same row. */}
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <nav aria-label="Jump to a group">
+            <ul className="flex flex-wrap gap-2">
+              {groups.map(({ group, services }) => (
+                <li key={group}>
+                  <a
+                    href={`#${groupId(group)}`}
+                    className="inline-flex items-center gap-2 rounded-full border border-border bg-elevated px-3.5 py-1.5 text-sm font-medium text-foreground transition-colors hover:border-accent/50 hover:text-accent"
+                  >
+                    {group}
+                    <span className="text-xs tabular-nums text-muted-foreground">
+                      {services.length}
+                    </span>
+                  </a>
+                </li>
+              ))}
+              {agencies.length > 0 ? (
+                <li>
+                  <a
+                    href="#agencies"
+                    className="inline-flex items-center gap-2 rounded-full border border-border bg-elevated px-3.5 py-1.5 text-sm font-medium text-foreground transition-colors hover:border-accent/50 hover:text-accent"
+                  >
+                    Agencies
+                    <span className="text-xs tabular-nums text-muted-foreground">
+                      {agencies.length}
+                    </span>
+                  </a>
+                </li>
+              ) : null}
+            </ul>
+          </nav>
+          <Button
+            asChild
+            size="lg"
+            variant="outline"
+            className="shrink-0 self-start sm:self-auto"
+          >
             <Link href="/categories/services">
               All services
               <ArrowRight />
             </Link>
           </Button>
-        }
-      >
-        <nav aria-label="Jump to a group">
-          <ul className="flex flex-wrap gap-2">
-            {groups.map(({ group, services }) => (
-              <li key={group}>
-                <a
-                  href={`#${groupId(group)}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-elevated px-3.5 py-1.5 text-sm font-medium text-foreground transition-colors hover:border-accent/50 hover:text-accent"
-                >
-                  {group}
-                  <span className="text-xs tabular-nums text-muted-foreground">
-                    {services.length}
-                  </span>
-                </a>
-              </li>
-            ))}
-            {agencies.length > 0 ? (
-              <li>
-                <a
-                  href="#agencies"
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-elevated px-3.5 py-1.5 text-sm font-medium text-foreground transition-colors hover:border-accent/50 hover:text-accent"
-                >
-                  Agencies
-                  <span className="text-xs tabular-nums text-muted-foreground">
-                    {agencies.length}
-                  </span>
-                </a>
-              </li>
-            ) : null}
-          </ul>
-        </nav>
+        </div>
       </PageHeader>
 
       <Section className="bg-background">
@@ -115,7 +120,10 @@ export default function DirectoryPage() {
               className="scroll-mt-28"
             >
               <div className="flex items-baseline justify-between gap-4 border-b border-border pb-4">
-                <h2 id="agencies-heading" className="text-3xl font-bold leading-[1.1] tracking-display sm:text-4xl">
+                <h2
+                  id="agencies-heading"
+                  className="text-3xl font-bold leading-[1.1] tracking-display sm:text-4xl"
+                >
                   Agencies A–Z
                 </h2>
                 <Link
@@ -136,7 +144,10 @@ export default function DirectoryPage() {
                       href={`/agencies/${agency.slug}`}
                       className="group flex h-full items-center gap-3.5 rounded-2xl border border-border bg-elevated p-3.5 transition-[border-color,box-shadow] duration-150 hover:border-border-strong hover:shadow-card"
                     >
-                      <AgencyLogo agency={agency} className="size-11 shrink-0" />
+                      <AgencyLogo
+                        agency={agency}
+                        className="size-11 shrink-0"
+                      />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-sm font-semibold text-foreground transition-colors group-hover:text-accent">
                           {agency.name}

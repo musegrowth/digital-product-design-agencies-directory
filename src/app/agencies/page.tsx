@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/metadata";
+import { rankingYear } from "@/lib/data/site";
 import { serviceStats } from "@/lib/directory";
 import { getFeaturedListicleAgencies } from "@/lib/listicle";
 import { PageHeader } from "@/components/layout/page-header";
@@ -6,7 +7,8 @@ import { AgenciesBrowser } from "@/components/agencies-browser";
 import { Container, Section } from "@/components/ui/container";
 
 export const metadata = pageMetadata({
-  title: "All Ranked Design Agencies",
+  title: `Top Digital Product Design Agencies in ${rankingYear}`,
+  absoluteTitle: true,
   description:
     "Every agency we rank, best rank first. Filter by service, industry, team size, and country, then open any agency's profile.",
   path: "/agencies",
@@ -31,9 +33,10 @@ export default function AgenciesPage() {
   return (
     <>
       <PageHeader
-        title={`All ${stats.total} digital product design agencies`}
+        title={`Top digital product design agencies in ${rankingYear}`}
         description={sentences.join(" ")}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Agencies" }]}
+        className="pb-20 sm:pb-24"
       />
 
       <Section className="bg-background pt-0 sm:pt-0 lg:pt-0">

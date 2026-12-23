@@ -1,4 +1,5 @@
 import { slugify } from "@/lib/utils";
+import { rankingYear } from "@/lib/data/site";
 import type {
   AgencyLink,
   AgencyScores,
@@ -321,7 +322,7 @@ export function normalizeListicle(
     .map((agency, index) => normalizeAgency(agency, index))
     .sort((a, b) => a.rank - b.rank);
 
-  const heading = sub.heading?.trim() || `Top ${sub.name} Agencies`;
+  const heading = sub.heading?.trim() || `Top ${sub.name} Agencies in ${rankingYear}`;
   const description = sub.description?.trim() ?? "";
   const readme = sub.readme
     ? { ...sub.readme, sections: sub.readme.sections ?? [] }

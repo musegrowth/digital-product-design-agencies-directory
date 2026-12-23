@@ -7,6 +7,9 @@ export const siteConfig = {
   email: "contact@digitalproductdesignagencies.com",
 } as const;
 
+/** The year shown in ranking headings ("Top … agencies in 2027"). Change it here once a year. */
+export const rankingYear = 2027;
+
 /**
  * When each legal page was last revised (YYYY-MM-DD). Shown on the page and
  * used in the sitemap, so change it here whenever the text changes.
