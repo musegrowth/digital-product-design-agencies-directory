@@ -92,7 +92,7 @@
             },
             {
               "question": "How are the agencies on this page ranked?",
-              "answer": "Each agency is scored on portfolio and case study quality, verified client evidence, design process and research depth, specialisation in the category, and responsiveness. The weightings are published on our methodology page, and no agency can pay to change its position."
+              "answer": "Each agency is scored out of 10 on four equally weighted pillars: design taste, process, results, and team depth. Every check behind those scores is published on our methodology page, and no agency can pay to change its position."
             }
           ],
           "agencies": [

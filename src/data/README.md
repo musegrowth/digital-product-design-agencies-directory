@@ -21,7 +21,7 @@ The route slug **is** the sub-category slug: `/categories/ui-ux-design`.
 | Field | Type | Notes |
 | --- | --- | --- |
 | `version` | string | Free-form, for your own change tracking. |
-| `updated` | string | Free-form, for your own change tracking. |
+| `updated` | string | Date of your last edit, as YYYY-MM-DD. The sitemap uses it as the `lastmod` of the home, agency and ranking pages, so change it whenever you edit agencies. |
 | `defaults.lists` | `List[]` | Tab set applied to every sub-category that doesn't define its own. |
 | `defaults.summarize_prompt` | string | Fallback prompt for the "Summarize this page with ChatGPT" button. |
 

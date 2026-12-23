@@ -7,6 +7,25 @@ export const siteConfig = {
   email: "contact@digitalproductdesignagencies.com",
 } as const;
 
+/**
+ * When each legal page was last revised (YYYY-MM-DD). Shown on the page and
+ * used in the sitemap, so change it here whenever the text changes.
+ */
+export const legalUpdated = {
+  privacy: "2026-12-23",
+  terms: "2026-12-23",
+} as const;
+
+/** "2026-08-01" → "1 August 2026". */
+export function formatDate(isoDate: string): string {
+  return new Date(isoDate).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
 type NavLink = { label: string; href: string };
 
 export const mainNav: NavLink[] = [

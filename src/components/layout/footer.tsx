@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Mail } from "lucide-react";
 
 import { footerNav, siteConfig } from "@/lib/data/site";
 import { Container } from "@/components/ui/container";
@@ -59,16 +58,6 @@ export function Footer() {
           <p className="text-xs text-muted-foreground">
             © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>
-
-          <div className="flex items-center gap-3">
-            <a
-              href={`mailto:${siteConfig.email}`}
-              aria-label="Email us"
-              className="grid size-9 place-items-center rounded-full border border-border bg-background text-muted-foreground transition duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:text-foreground"
-            >
-              <Mail className="size-4" />
-            </a>
-          </div>
         </div>
       </Container>
     </footer>

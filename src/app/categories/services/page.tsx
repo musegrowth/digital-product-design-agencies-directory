@@ -1,18 +1,18 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
+import { pageMetadata } from "@/lib/metadata";
 import { categories } from "@/lib/data/categories";
 import { serviceHref, servicesByGroup } from "@/lib/directory";
 import { PageHeader } from "@/components/layout/page-header";
 import { Container, Section } from "@/components/ui/container";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Design Agencies by Service",
   description:
     "Every design service we rank, from UI/UX and SaaS product design to brand identity and websites, each with its own list of editor-reviewed agencies.",
-  alternates: { canonical: "/categories/services" },
-};
+  path: "/categories/services",
+});
 
 export default function DirectoryServicesPage() {
   return (

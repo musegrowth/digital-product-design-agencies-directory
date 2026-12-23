@@ -1,34 +1,40 @@
-import type { Metadata } from "next";
-
+import { pageMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/layout/page-header";
 import { LegalContent, type LegalSection } from "@/components/legal-content";
-import { siteConfig } from "@/lib/data/site";
+import { formatDate, legalUpdated, siteConfig } from "@/lib/data/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Privacy Policy",
   description:
     "How Digital Product Design Agencies collects, uses, stores, and shares personal data, written in plain language for buyers, agencies, and legal teams.",
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 const sections: LegalSection[] = [
   {
     heading: "What we collect",
     body: [
-      "We collect only what we need to run a directory and route project briefs. That falls into three groups: account data, brief data, and usage data.",
+      "We collect only what you send us through the site, plus the basic technical data any website needs to run. There are no accounts, no logins, and no payments.",
     ],
     list: [
-      "Account data: name, work email, company, role, and authentication metadata.",
-      "Brief data: the project details you submit, including scope, budget range, and timeline.",
-      "Usage data: pages viewed, filters applied, and shortlists created, tied to your account.",
-      "Agency data: business information, case studies, and client references supplied by agencies during verification.",
+      "Messages: your name, email, topic, and message when you use the contact form.",
+      "Project briefs: your name, email, company, role, the specialism you need, budget range, timeline, NDA preference, and project description.",
+      "Newsletter sign-ups: your email address.",
+      "Agency information: business details, case studies, and client references that agencies supply during verification, plus public details such as their website, location, team size, and published ratings.",
+      "Technical data: our hosting provider records standard request data, such as IP address, browser type, and the page requested, to keep the site secure and working.",
+    ],
+  },
+  {
+    heading: "Cookies and tracking",
+    body: [
+      "The site sets no cookies and runs no analytics or advertising trackers. Search and filters on agency pages run in your browser and are not sent to us.",
     ],
   },
   {
     heading: "How we use it",
     body: [
-      "Buyer data is used to operate your account, match briefs to agencies, and improve ranking accuracy. Agency data is used to verify listings and publish profiles.",
-      "We do not sell personal data. We do not share buyer contact details with agencies until you approve a shortlist, and we do not enrich your record with third-party data brokers.",
+      "We use what you send us to reply to you, match your project brief to suitable agencies, and send the newsletter you signed up for. Agency information is used to verify listings and publish profiles and rankings.",
+      "We do not sell personal data. We do not share your contact details with any agency until you approve a shortlist, and we do not buy data about you from data brokers.",
     ],
   },
   {
@@ -37,41 +43,47 @@ const sections: LegalSection[] = [
       "Personal data reaches three categories of recipient, and no others.",
     ],
     list: [
-      "Agencies you explicitly approve on a shortlist, and only the fields needed to respond.",
-      "Infrastructure processors (hosting, email delivery, analytics) bound by data processing agreements.",
-      "Authorities, where a valid legal order compels disclosure. We notify you unless prohibited.",
+      "Agencies you explicitly approve on a shortlist, and only the details they need to respond.",
+      "Service providers that run the site for us: Cloudflare (hosting) and Resend (email delivery). They process data only on our instructions.",
+      "Authorities, where a valid legal order compels disclosure. We tell you unless the law prohibits it.",
+    ],
+  },
+  {
+    heading: "Links to other sites",
+    body: [
+      "Agency profiles link to agency websites, Clutch, LinkedIn, and similar platforms, and ranking pages offer an Open in ChatGPT button. Those sites have their own privacy policies, and nothing is sent to them unless you click through.",
     ],
   },
   {
     heading: "Retention",
     body: [
-      "Account data is retained while your account is active and for 12 months afterwards. Brief data is retained for 24 months so we can measure outcome accuracy, then deleted or irreversibly anonymised.",
-      "Verification evidence supplied by agencies is retained for the life of the listing plus 24 months, because ranking decisions must remain auditable.",
+      "Messages and project briefs are kept for up to 24 months so we can follow up and check how well our matches worked, then deleted. Newsletter addresses are kept until you unsubscribe.",
+      "Verification evidence supplied by agencies is kept for the life of the listing plus 24 months, because ranking decisions must remain auditable.",
     ],
   },
   {
     heading: "Your rights",
     body: [
-      "Wherever you are located, we apply the same baseline: access, correction, export, deletion, and objection to processing. Requests are answered within 30 days.",
-      `To exercise any right, email ${siteConfig.email} from the address on the account. We may ask one verification question before acting on a deletion request.`,
+      "Wherever you are located, you can ask us to show, correct, export, or delete the personal data we hold about you, or to stop using it. Requests are answered within 30 days.",
+      `To make a request or to unsubscribe from the newsletter, email ${siteConfig.email} from the address you used with us. We may ask one question to confirm it is you before deleting anything.`,
     ],
   },
   {
     heading: "Security",
     body: [
-      "Data is encrypted in transit and at rest. Access to production data is limited to named staff, logged, and reviewed quarterly. We run annual third-party penetration tests and publish the summary on request.",
+      "The site is served only over HTTPS, so what you send is encrypted in transit. Submissions arrive in an inbox that only our editorial team can access.",
     ],
   },
   {
     heading: "International transfers",
     body: [
-      "Our infrastructure is hosted in the EU and the United States. Transfers out of the EEA and UK rely on Standard Contractual Clauses and the UK Addendum, with transfer impact assessments available to enterprise customers under NDA.",
+      "Cloudflare serves the site from data centres around the world, and Resend may process email in the United States. Where data leaves the EEA or the UK, these providers rely on Standard Contractual Clauses.",
     ],
   },
   {
     heading: "Changes and contact",
     body: [
-      "Material changes are announced by email to account holders at least 14 days before they take effect, and the revision date at the top of this page always reflects the current version.",
+      "When this policy changes, we update it on this page and change the date at the top.",
       `Questions, complaints, or data requests: ${siteConfig.email}.`,
     ],
   },
@@ -85,7 +97,7 @@ export default function PrivacyPage() {
         description="What we collect, why we collect it, who sees it, and how long we keep it."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Privacy" }]}
       />
-      <LegalContent sections={sections} updated="1 August 2026" />
+      <LegalContent sections={sections} updated={formatDate(legalUpdated.privacy)} />
     </>
   );
 }

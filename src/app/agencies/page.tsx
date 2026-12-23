@@ -1,17 +1,16 @@
-import type { Metadata } from "next";
-
+import { pageMetadata } from "@/lib/metadata";
 import { serviceStats } from "@/lib/directory";
 import { getFeaturedListicleAgencies } from "@/lib/listicle";
 import { PageHeader } from "@/components/layout/page-header";
 import { AgenciesBrowser } from "@/components/agencies-browser";
 import { Container, Section } from "@/components/ui/container";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "All Ranked Design Agencies",
   description:
     "Every agency we rank, best rank first. Filter by service, industry, team size, and country, then open any agency's profile.",
-  alternates: { canonical: "/agencies" },
-};
+  path: "/agencies",
+});
 
 export default function AgenciesPage() {
   const agencies = getFeaturedListicleAgencies(Number.MAX_SAFE_INTEGER);

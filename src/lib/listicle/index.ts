@@ -144,6 +144,27 @@ export function agencyProfileSlugs(): string[] {
   return getFeaturedListicleAgencies(Number.MAX_SAFE_INTEGER).map((agency) => agency.slug);
 }
 
+function toDate(value: string | undefined): Date | undefined {
+  if (!value) return undefined;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? undefined : date;
+}
+
+/** When listicles.json was last edited: its top-level `updated`, if that is a date. */
+export function listicleDataUpdated(): Date | undefined {
+  return toDate(file.updated);
+}
+
+/**
+ * When one listicle page last changed: its own `updated` if that reads as a
+ * date, else the file's. Placeholder pages have no date on file.
+ */
+export function listicleUpdated(slug: string): Date | undefined {
+  const listicle = bySlug.get(slug);
+  if (!listicle) return undefined;
+  return toDate(listicle.updated) ?? listicleDataUpdated();
+}
+
 /** Sub-categories that sit under the same parent category, for the sidebar. */
 export function getRelatedListicles(
   listicle: Listicle,

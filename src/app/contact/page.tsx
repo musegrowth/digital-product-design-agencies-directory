@@ -1,28 +1,20 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { Building2, Clock, FileText, Mail } from "lucide-react";
+import { Building2, Clock, FileText } from "lucide-react";
 
-import { siteConfig } from "@/lib/data/site";
+import { pageMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/layout/page-header";
 import { ContactForm } from "@/components/contact-form";
 import { Container, Section } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Contact Us",
   description:
     "Talk to the editors at Digital Product Design Agencies. Questions about hiring a design agency, listings, or our ranking method get a reply within one business day.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 const channels = [
-  {
-    title: "General enquiries",
-    value: siteConfig.email,
-    href: `mailto:${siteConfig.email}`,
-    description: "Replies within one business day, weekdays.",
-    icon: Mail,
-  },
   {
     title: "Listing corrections",
     value: "Submit a correction",

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 
 import { siteConfig } from "@/lib/data/site";
+import { pageMetadata } from "@/lib/metadata";
 import { getCategory } from "@/lib/data/categories";
 import { listNames, serviceStats } from "@/lib/directory";
 import {
@@ -44,19 +45,13 @@ export async function generateMetadata({
 
   if (!listicle) return { title: "Category not found" };
 
-  return {
-    // A title that already names the brand skips the "| brand" suffix.
-    title: listicle.metaTitle.includes(siteConfig.name)
-      ? { absolute: listicle.metaTitle }
-      : listicle.metaTitle,
+  return pageMetadata({
+    title: listicle.metaTitle,
     description: listicle.metaDescription,
-    alternates: { canonical: `/categories/${listicle.slug}` },
-    openGraph: {
-      title: listicle.metaTitle,
-      description: listicle.metaDescription,
-      url: `${siteConfig.url}/categories/${listicle.slug}`,
-    },
-  };
+    path: `/categories/${listicle.slug}`,
+    // A title that already names the brand skips the "| brand" suffix.
+    absoluteTitle: listicle.metaTitle.includes(siteConfig.name),
+  });
 }
 
 export default async function CategoryPage({ params }: PageProps) {

@@ -1,18 +1,18 @@
-import type { Metadata } from "next";
 import { BadgeCheck, Clock, Lock, Users } from "lucide-react";
 
+import { pageMetadata } from "@/lib/metadata";
 import { categories } from "@/lib/data/categories";
 import { PageHeader } from "@/components/layout/page-header";
 import { ProjectBriefForm } from "@/components/project-brief-form";
 import { Container, Section } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Submit a Project",
   description:
     "Submit one project brief and receive a matched shortlist of vetted digital product design agencies with verification notes within two business days. Free for buyers.",
-  alternates: { canonical: "/submit-project" },
-};
+  path: "/submit-project",
+});
 
 const assurances = [
   {

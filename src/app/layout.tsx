@@ -4,6 +4,7 @@ import { Inter, Inter_Tight, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
 import { siteConfig } from "@/lib/data/site";
+import { shareImage } from "@/lib/metadata";
 import { MotionProvider } from "@/components/motion-provider";
 import { Navbar } from "@/components/layout/navbar";
 import { buildSearchItems } from "@/lib/search-items";
@@ -48,18 +49,21 @@ export const metadata: Metadata = {
     "website design agencies",
   ],
   authors: [{ name: siteConfig.name }],
+  // Fallback only, e.g. for the 404 page. Every page sets its own tags through
+  // `pageMetadata`, so no page shares the home page's title or URL.
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: siteConfig.url,
     siteName: siteConfig.name,
     title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description: siteConfig.description,
+    images: [shareImage],
   },
   twitter: {
     card: "summary_large_image",
     title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description: siteConfig.description,
+    images: [{ url: shareImage.url, alt: shareImage.alt }],
   },
   robots: { index: true, follow: true },
 };

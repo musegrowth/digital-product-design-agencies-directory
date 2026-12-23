@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -10,6 +9,7 @@ import {
   X,
 } from "lucide-react";
 
+import { pageMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/layout/page-header";
 import { FAQ } from "@/components/sections/faq";
 import { CTA } from "@/components/sections/cta";
@@ -18,12 +18,12 @@ import { Container, Section } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/reveal";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "List Your Agency",
   description:
     "Apply to be ranked among the top digital product design agencies. Editor-reviewed portfolios, transparent ranking, and no pay-to-play placement.",
-  alternates: { canonical: "/list-your-agency" },
-};
+  path: "/list-your-agency",
+});
 
 const benefits = [
   {
@@ -78,7 +78,7 @@ const process = [
     step: "03",
     title: "Scoring",
     description:
-      "You’re scored against the five published factors and placed in the relevant specialism rankings.",
+      "You’re scored on the four published pillars and placed in the relevant specialism rankings.",
   },
   {
     step: "04",

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, BadgeCheck } from "lucide-react";
 
 import { categories } from "@/lib/data/categories";
-import { rankingFactors } from "@/lib/data/marketing";
+import { pillars } from "@/lib/data/methodology";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
@@ -77,7 +77,7 @@ export function CTA({
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <BadgeCheck className="size-3.5" />
-                {rankingFactors.length} published ranking factors
+                {pillars.length} published ranking pillars
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <BadgeCheck className="size-3.5" />

@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 
+import { pageMetadata } from "@/lib/metadata";
 import { categories } from "@/lib/data/categories";
 import { getFeaturedListicleAgencies } from "@/lib/listicle";
 import { serviceHref, servicesByGroup } from "@/lib/directory";
@@ -12,12 +12,12 @@ import { Button } from "@/components/ui/button";
 import { Container, Section } from "@/components/ui/container";
 
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Design Agency Categories",
   description:
     "Every design category on one page: browse services by group, open each service’s ranked agencies, or jump straight to an agency.",
-  alternates: { canonical: "/categories" },
-};
+  path: "/categories",
+});
 
 const groupId = (group: string) =>
   group.toLowerCase().replace(/[^a-z0-9]+/g, "-");

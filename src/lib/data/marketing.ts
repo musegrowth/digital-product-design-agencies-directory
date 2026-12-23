@@ -1,14 +1,4 @@
-import {
-  BadgeCheck,
-  ClipboardCheck,
-  FileSearch,
-  Gauge,
-  ScrollText,
-  Send,
-  Sparkles,
-  Workflow,
-  type LucideIcon,
-} from "lucide-react";
+import { ClipboardCheck, FileSearch, Send, type LucideIcon } from "lucide-react";
 
 type Step = {
   number: string;
@@ -111,51 +101,6 @@ export const hiringGuide: HiringGuideTopic[] = [
     body: "Most disputes start with things nobody wrote down. The contract should list the deliverables (design files, prototypes, design system), the number of revision rounds, how developers are supported during build, and when ownership of the source files passes to you.",
     question:
       "What exactly do we receive at the end, who owns the source files, and how do you support our developers during build?",
-  },
-];
-
-type RankingFactor = {
-  name: string;
-  weight: number;
-  description: string;
-  icon: LucideIcon;
-};
-
-export const rankingFactors: RankingFactor[] = [
-  {
-    name: "Portfolio quality",
-    weight: 30,
-    description:
-      "Depth of published case studies: the problem, the research, the design decisions, and visual and interaction craft.",
-    icon: Sparkles,
-  },
-  {
-    name: "Client evidence",
-    weight: 25,
-    description:
-      "Named clients, reviews, and outcomes cross-checked for recency and authenticity.",
-    icon: ScrollText,
-  },
-  {
-    name: "Design process",
-    weight: 20,
-    description:
-      "Research practice, accessibility standards, design system maturity, and how cleanly work hands off to engineering.",
-    icon: Workflow,
-  },
-  {
-    name: "Specialisation",
-    weight: 15,
-    description:
-      "Share of work and delivery history concentrated in the specialism being ranked.",
-    icon: BadgeCheck,
-  },
-  {
-    name: "Responsiveness",
-    weight: 10,
-    description:
-      "Measured reply rate and time to first response on briefs sent through the directory.",
-    icon: Gauge,
   },
 ];
 

@@ -1,5 +1,4 @@
-import type { Metadata } from "next";
-
+import { pageMetadata } from "@/lib/metadata";
 import { Hero } from "@/components/sections/hero";
 import { SpottedIn } from "@/components/sections/spotted-in";
 import { ComparisonTable } from "@/components/sections/comparison-table";
@@ -9,14 +8,13 @@ import { FeaturedAgencies } from "@/components/sections/featured-agencies";
 import { HiringGuide } from "@/components/sections/hiring-guide";
 import { FAQ } from "@/components/sections/faq";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Top Digital Product Design Agencies, Ranked and Verified",
-  },
+export const metadata = pageMetadata({
+  title: "Top Digital Product Design Agencies, Ranked and Verified",
   description:
     "The curated directory of digital product design agencies. Compare product, web, and mobile design partners on portfolio quality, verified client evidence, and a public ranking method.",
-  alternates: { canonical: "/" },
-};
+  path: "/",
+  absoluteTitle: true,
+});
 
 export default function HomePage() {
   return (

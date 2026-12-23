@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import { siteConfig } from "@/lib/data/site";
+import { pageMetadata } from "@/lib/metadata";
 import { serviceHref } from "@/lib/directory";
 import {
   agencyProfileSlugs,
@@ -37,11 +38,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!profile) return { title: "Agency not found" };
 
   const { agency } = profile;
-  return {
-    title: { absolute: `${agency.name}: Design Agency Profile and Rankings` },
+  return pageMetadata({
+    title: `${agency.name}: Design Agency Profile and Rankings`,
     description: [agency.tagline, agency.description].filter(Boolean).join(". ").slice(0, 300),
-    alternates: { canonical: `/agencies/${agency.slug}` },
-  };
+    path: `/agencies/${agency.slug}`,
+    absoluteTitle: true,
+  });
 }
 
 function Pills({ items }: { items: string[] }) {
