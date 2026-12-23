@@ -66,7 +66,6 @@ export function Hero() {
             quality, verified client evidence, and a ranking method you can
             read in full. Shortlist the studios that fit your brief.
           </motion.p>
-
         </motion.div>
       </Container>
     </section>

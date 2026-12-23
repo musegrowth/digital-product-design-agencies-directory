@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
-  ChevronLast,
   Layers,
   MapPin,
   Star,
@@ -213,15 +212,6 @@ function Pagination({
         className={cn(pageButton, idle, disabled)}
       >
         <ArrowRight aria-hidden className="size-4" />
-      </button>
-      <button
-        type="button"
-        onClick={() => onChange(pages - 1)}
-        disabled={atEnd}
-        aria-label="Last page"
-        className={cn(pageButton, idle, disabled)}
-      >
-        <ChevronLast aria-hidden className="size-4" />
       </button>
     </nav>
   );

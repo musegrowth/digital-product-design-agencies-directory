@@ -92,13 +92,29 @@ export function PlatformLinks({
 }) {
   return (
     <ul className={cn("flex items-center gap-3", className)}>
-      {/* Only profiles on file render. A gray placeholder that differed from a
-          live link by colour alone told sighted users nothing and screen
-          readers less. */}
-      {links
-        .filter((link) => link.active)
-        .map((link) => {
+      {/* Every platform always shows. One with a URL on file is a link; one
+          without is a plain icon until the URL is added. */}
+      {links.map((link) => {
           const Icon = PLATFORM_ICONS[link.key];
+
+          if (!link.active) {
+            return (
+              <li key={link.key}>
+                <span
+                  title={`${agencyName} ${link.label.toLowerCase()}`}
+                  className={cn(
+                    "relative z-10 grid size-7 place-items-center rounded-lg",
+                    ACTIVE_TONE[link.key].split(" ")[0],
+                  )}
+                >
+                  <Icon aria-hidden className="size-4" />
+                  <span className="sr-only">
+                    {agencyName} {link.label.toLowerCase()}
+                  </span>
+                </span>
+              </li>
+            );
+          }
 
           return (
             <li key={link.key}>

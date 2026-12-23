@@ -71,6 +71,8 @@ export default async function AgencyPage({ params }: PageProps) {
   const { agency, placements } = profile;
   const best = placements[0];
   const website = agency.links.find((link) => link.key === "website" && link.active);
+  // Every platform option always shows; each links only once its URL is on file.
+  const shownLinks = agency.links;
   const clutch = agency.links.find((link) => link.key === "clutch" && link.active);
   const activeLinks = agency.links.filter((link) => link.active);
   const others = getFeaturedListicleAgencies(Number.MAX_SAFE_INTEGER)
@@ -150,7 +152,14 @@ export default async function AgencyPage({ params }: PageProps) {
                   <span className="sr-only">(opens in a new tab)</span>
                 </a>
               </Button>
-            ) : null}
+            ) : (
+              <Button asChild size="lg" className="pointer-events-none">
+                <span>
+                  Visit website
+                  <ArrowUpRight aria-hidden />
+                </span>
+              </Button>
+            )}
             {clutch ? (
               <Button asChild size="lg" variant="outline">
                 <a href={clutch.href} target="_blank" rel="noopener noreferrer">
@@ -159,7 +168,14 @@ export default async function AgencyPage({ params }: PageProps) {
                   <span className="sr-only">(opens in a new tab)</span>
                 </a>
               </Button>
-            ) : null}
+            ) : (
+              <Button asChild size="lg" variant="outline" className="pointer-events-none">
+                <span>
+                  Clutch profile
+                  <ArrowUpRight aria-hidden />
+                </span>
+              </Button>
+            )}
           </>
         }
       >
@@ -299,14 +315,15 @@ export default async function AgencyPage({ params }: PageProps) {
                 </section>
               ) : null}
 
-              {activeLinks.length > 0 ? (
+              {shownLinks.length > 0 ? (
                 <section aria-labelledby="links-heading" className={panel}>
                   <h2 id="links-heading" className="text-lg font-semibold">
                     Find {agency.name} online
                   </h2>
                   <ul className="mt-3 flex flex-col">
-                    {activeLinks.map((link) => (
+                    {shownLinks.map((link) => (
                       <li key={link.key}>
+                        {link.active ? (
                         <a
                           href={link.href}
                           target="_blank"
@@ -320,6 +337,12 @@ export default async function AgencyPage({ params }: PageProps) {
                           />
                           <span className="sr-only">(opens in a new tab)</span>
                         </a>
+                        ) : (
+                          <span className="flex items-center justify-between gap-3 py-2 text-sm text-foreground">
+                            {link.label}
+                            <ArrowUpRight aria-hidden className="size-4 text-muted-foreground" />
+                          </span>
+                        )}
                       </li>
                     ))}
                   </ul>
