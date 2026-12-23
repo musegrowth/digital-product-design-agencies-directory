@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Logos and badges are small local files; serving them as-is works on any
+  // host, including Cloudflare Workers, without a paid image service.
+  images: { unoptimized: true },
   // Lets teammates open the dev server by its LAN IP or a Cloudflare tunnel.
   allowedDevOrigins: ["192.168.51.35", "*.trycloudflare.com"],
   async redirects() {

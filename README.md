@@ -11,6 +11,8 @@ npm run build      # production build
 npm start          # serve the production build
 npm run lint
 npm run typecheck
+npm run preview    # build for Cloudflare and run it locally
+npm run deploy     # build for Cloudflare and deploy (needs `npx wrangler login`)
 ```
 
 ## Stack
@@ -52,3 +54,18 @@ it in, and add the same values in your hosting settings.
 
 Until that is done, or if sending fails, visitors see an error with a button that opens the
 finished message in their own email app.
+
+## Hosting on Cloudflare
+
+The site runs on Cloudflare Workers through the [OpenNext adapter](https://opennext.js.org/cloudflare).
+Settings live in `wrangler.jsonc` and `open-next.config.ts`. Every page is built ahead of time and
+served from Workers static assets, so no R2 bucket or other paid service is needed.
+
+To deploy from GitHub, in the Cloudflare dashboard go to Workers & Pages, Create, Import a
+repository, pick this repo and use:
+
+- Build command: `npx opennextjs-cloudflare build`
+- Deploy command: `npx opennextjs-cloudflare deploy`
+
+Add `RESEND_API_KEY`, `ENQUIRY_FROM` and, if wanted, `ENQUIRY_TO` under the Worker's
+Settings, Variables and Secrets. Every push to `main` then deploys again.
