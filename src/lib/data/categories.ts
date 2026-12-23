@@ -30,7 +30,6 @@ export type Category = {
    * as "Ranking in progress" instead of a count.
    */
   agencies: number;
-  popular?: boolean;
 };
 
 export const categories: Category[] = [
@@ -43,7 +42,6 @@ export const categories: Category[] = [
     description:
       "End-to-end interface and experience design, from research and user flows to high-fidelity UI and developer handoff.",
     agencies: 10,
-    popular: true,
   },
   {
     slug: "ux-strategy-consulting",
@@ -62,7 +60,6 @@ export const categories: Category[] = [
     description:
       "Design partners who own discovery, interaction design, and shipped UI for web and software products.",
     agencies: 0,
-    popular: true,
   },
   {
     slug: "mobile-app-ui-ux-design",
@@ -72,7 +69,6 @@ export const categories: Category[] = [
     description:
       "iOS and Android app design that follows platform conventions, from onboarding to everyday flows.",
     agencies: 0,
-    popular: true,
   },
   {
     slug: "saas-ui-ux-design",
@@ -82,7 +78,6 @@ export const categories: Category[] = [
     description:
       "Onboarding, dashboards, and account flows for subscription software, designed to activate and retain users.",
     agencies: 0,
-    popular: true,
   },
 
   /* ---------------------------- Identity Design --------------------------- */
@@ -94,7 +89,6 @@ export const categories: Category[] = [
     description:
       "Brand strategy, logos, and visual identity systems that stay consistent across product, web, and marketing.",
     agencies: 0,
-    popular: true,
   },
   {
     slug: "creative-graphics-design",
@@ -133,7 +127,6 @@ export const categories: Category[] = [
     description:
       "Marketing and company websites with clear messaging, strong visual design, and clean build handoff.",
     agencies: 0,
-    popular: true,
   },
   {
     slug: "website-redesign",
@@ -182,5 +175,3 @@ export const categoryGroups: CategoryGroup[] = [
 export function getCategory(slug: string): Category | undefined {
   return categories.find((category) => category.slug === slug);
 }
-
-export const popularCategories = categories.filter((category) => category.popular);

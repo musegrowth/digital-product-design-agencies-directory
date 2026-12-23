@@ -29,7 +29,7 @@ export function SectionHeading({
 
       <h2
         className={cn(
-          "text-balance text-3xl font-semibold leading-[1.1] tracking-display sm:text-4xl",
+          "text-balance text-3xl font-bold leading-[1.1] tracking-display sm:text-4xl",
           align === "center" && "max-w-3xl",
         )}
       >

@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
  * `invert` sit on the blue band.
  */
 const buttonVariants = cva(
-  "inline-flex max-w-full items-center justify-center gap-2 text-center rounded-sm border border-transparent font-bold transition-[background-color,border-color,color,translate] duration-150 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:stroke-[2.25] active:translate-y-px",
+  "inline-flex max-w-full items-center justify-center gap-2 text-center rounded-sm border border-transparent font-display font-semibold transition-[background-color,border-color,color,translate] duration-150 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:stroke-[2.25] active:translate-y-px",
   {
     variants: {
       variant: {
@@ -40,7 +40,7 @@ const buttonVariants = cva(
   },
 );
 
-export interface ButtonProps
+interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
   asChild?: boolean;
@@ -63,4 +63,4 @@ function Button({
   );
 }
 
-export { Button, buttonVariants };
+export { Button };

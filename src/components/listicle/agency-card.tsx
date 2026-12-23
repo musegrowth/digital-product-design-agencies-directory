@@ -188,7 +188,7 @@ export function ListicleAgencyCard({
         </div>
 
         <div className="min-w-0 flex-1 pt-0.5">
-          <h3 className="text-xl font-semibold leading-snug text-foreground transition-colors group-hover:text-accent">
+          <h3 className="text-lg font-semibold leading-snug text-foreground transition-colors group-hover:text-accent">
             {headline}
           </h3>
           {agency.tagline ? (
@@ -246,7 +246,7 @@ export function ListicleAgencyCard({
           {hasProfile ? (
             <span
               aria-hidden
-              className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-sm border border-border-strong px-4 text-sm font-bold text-foreground transition-colors duration-150 group-hover:border-accent group-hover:bg-accent group-hover:text-accent-foreground"
+              className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-sm border border-border-strong px-4 font-display text-sm font-semibold text-foreground transition-colors duration-150 group-hover:border-accent group-hover:bg-accent group-hover:text-accent-foreground"
             >
               {agency.profileExternal ? "Visit website" : "View profile"}
               {agency.profileExternal ? (

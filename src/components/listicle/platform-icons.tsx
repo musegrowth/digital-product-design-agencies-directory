@@ -63,7 +63,7 @@ function WebsiteIcon(props: IconProps) {
   return <Globe aria-hidden {...(props as LucideProps)} />;
 }
 
-export const PLATFORM_ICONS: Record<
+const PLATFORM_ICONS: Record<
   PlatformKey,
   (props: IconProps) => React.JSX.Element
 > = {
@@ -76,9 +76,9 @@ export const PLATFORM_ICONS: Record<
 /** Brand colours for each platform link. */
 const ACTIVE_TONE: Record<PlatformKey, string> = {
   website: "text-accent hover:bg-accent-soft",
-  linkedin: "text-[#0A66C2] hover:bg-[#0A66C2]/10 dark:text-[#4DA3E8]",
-  clutch: "text-[#E0402F] hover:bg-[#E0402F]/10 dark:text-[#FF6B5A]",
-  designrush: "text-[#D2691E] hover:bg-[#D2691E]/10 dark:text-[#F0913F]",
+  linkedin: "text-[#0A66C2] hover:bg-[#0A66C2]/10",
+  clutch: "text-[#E0402F] hover:bg-[#E0402F]/10",
+  designrush: "text-[#D2691E] hover:bg-[#D2691E]/10",
 };
 
 export function PlatformLinks({

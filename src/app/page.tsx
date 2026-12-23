@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 
 import { Hero } from "@/components/sections/hero";
 import { SpottedIn } from "@/components/sections/spotted-in";
+import { ComparisonTable } from "@/components/sections/comparison-table";
+import { TrackRecord } from "@/components/sections/track-record";
 import { Steps } from "@/components/sections/steps";
 import { FeaturedAgencies } from "@/components/sections/featured-agencies";
 import { HiringGuide } from "@/components/sections/hiring-guide";
 import { FAQ } from "@/components/sections/faq";
-import type { HeroSearchItem } from "@/components/sections/hero-search";
-import { categories } from "@/lib/data/categories";
-import { getListicle } from "@/lib/listicle";
 
 export const metadata: Metadata = {
   title: {
@@ -19,34 +18,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-/** Specialisms plus ranked agencies, flattened for the hero search box. */
-function buildSearchItems(): HeroSearchItem[] {
-  const specialisms: HeroSearchItem[] = categories.map((category) => ({
-    kind: "specialism",
-    label: category.name,
-    meta: category.group,
-    href: `/categories/${category.slug}`,
-    haystack: `${category.name} ${category.group} ${category.description}`.toLowerCase(),
-  }));
-
-  const ranking = getListicle("ui-ux-design");
-  const agencies: HeroSearchItem[] = (ranking?.agencies ?? []).map((agency) => ({
-    kind: "agency",
-    label: agency.name,
-    meta: [agency.location.label, agency.services[0]].filter(Boolean).join(" · "),
-    href: `/agencies/${agency.slug}`,
-    logoUrl: agency.logoUrl,
-    haystack: agency.searchIndex,
-  }));
-
-  return [...specialisms, ...agencies];
-}
-
 export default function HomePage() {
   return (
     <>
-      <Hero searchItems={buildSearchItems()} />
+      <Hero />
       <FeaturedAgencies />
+      <ComparisonTable />
+      <TrackRecord />
       <SpottedIn />
       <Steps />
       <HiringGuide />

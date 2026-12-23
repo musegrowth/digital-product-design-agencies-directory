@@ -1,15 +1,12 @@
 import listicleFile from "@/data/listicles.json";
 
 import { slugify } from "@/lib/utils";
-import { agencies as legacyAgencies } from "@/lib/data/agencies";
-import { categories as legacyCategories } from "@/lib/data/categories";
+import { categories } from "@/lib/data/categories";
 import { normalizeListicle } from "./normalize";
 import type {
   Listicle,
   ListicleAgency,
   ListicleFile,
-  RawAgency,
-  RawSubCategory,
 } from "./types";
 
 /* -------------------------------------------------------------------------- */
@@ -19,9 +16,8 @@ import type {
 /*  Everything below is read-only derivation: no component ever imports the    */
 /*  JSON directly, and nothing here writes content of its own.                 */
 /*                                                                            */
-/*  Categories that have not been migrated into the JSON yet fall back to the  */
-/*  legacy TypeScript dataset, adapted into exactly the same shape, so every   */
-/*  /categories/[slug] page renders the same UI.                               */
+/*  Specialisms with no ranking in the JSON yet come from the category list    */
+/*  and render the same page in its "Ranking in progress" state.               */
 /* -------------------------------------------------------------------------- */
 
 const file = listicleFile as unknown as ListicleFile;
@@ -41,7 +37,7 @@ function withProfileRoutes(listicle: Listicle): Listicle {
 }
 
 const bySlug = new Map<string, Listicle>();
-/** Slugs explicitly unpublished in the JSON: these must not fall back to legacy. */
+/** Slugs explicitly unpublished in the JSON: these must not get a placeholder page. */
 const draftSlugs = new Set<string>();
 
 for (const category of file.categories ?? []) {
@@ -54,81 +50,23 @@ for (const category of file.categories ?? []) {
   }
 }
 
-/* -------------------------------------------------------------------------- */
-/*  Legacy adapter                                                            */
-/* -------------------------------------------------------------------------- */
-
-function legacyToRawAgency(
-  agency: (typeof legacyAgencies)[number],
-  index: number,
-): RawAgency {
-  const [city = "", region = ""] = agency.location
-    .split(",")
-    .map((part) => part.trim());
-
-  const badges = [
-    agency.verified ? "verified" : "",
-    agency.rating >= 4.8 ? "top_rated" : "",
-    agency.featured ? "enterprise_ready" : "",
-  ].filter(Boolean);
-
-  return {
-    slug: agency.slug,
-    agency_title: agency.name,
-    rank: index + 1,
-    flag: agency.country === "United States" ? "🇺🇸" : "",
-    logo: { initials: agency.initials, gradient: agency.accent },
-    tagline: agency.tagline,
-    description: agency.description,
-    location: {
-      city,
-      state: region || agency.country,
-      country: agency.country,
-    },
-    team_size: agency.teamSize,
-    founded: agency.founded,
-    min_project: agency.minProject,
-    hourly_rate: agency.hourlyRate,
-    rating: agency.rating,
-    reviews: agency.reviews,
-    badges,
-    services: agency.services.map((service) => service.name),
-    industries: agency.industries,
-    highlights: agency.highlights,
-    website_url: "",
-    linkedin_url: "",
-    clutch_url: "",
-    designrush_url: "",
-  };
-}
-
-function legacyListicle(slug: string): Listicle | undefined {
-  const category = legacyCategories.find((item) => item.slug === slug);
+/** A specialism without a ranking yet: same shape, no agencies. */
+function placeholderListicle(slug: string): Listicle | undefined {
+  const category = categories.find((item) => item.slug === slug);
   if (!category) return undefined;
 
-  const matched = legacyAgencies.filter((agency) =>
-    agency.categories.includes(category.slug),
-  );
-
-  const sub: RawSubCategory = {
-    slug: category.slug,
-    name: category.name,
-    flag: "published",
-    meta_title: `Top ${category.name} Agencies`,
-    meta_description: matched.length
-      ? `${matched.length} vetted ${category.name.toLowerCase()} agencies, ranked on portfolio quality, client evidence, and design process. ${category.description}`
-      : `${category.description} Verified rankings for this category publish soon.`,
-    heading: `Top ${category.name} Agencies`,
-    description: category.description,
-    agencies: matched.map(legacyToRawAgency),
-  };
-
-  return withProfileRoutes(
-    normalizeListicle(
-      { slug: slugify(category.group), name: category.group },
-      sub,
-      defaults,
-    ),
+  return normalizeListicle(
+    { slug: slugify(category.group), name: category.group },
+    {
+      slug: category.slug,
+      name: category.name,
+      flag: "published",
+      meta_title: `Top ${category.name} Agencies`,
+      meta_description: `${category.description} Verified rankings for this category publish soon.`,
+      heading: `Top ${category.name} Agencies`,
+      description: category.description,
+    },
+    defaults,
   );
 }
 
@@ -138,17 +76,13 @@ function legacyListicle(slug: string): Listicle | undefined {
 
 export function getListicle(slug: string): Listicle | undefined {
   if (draftSlugs.has(slug)) return undefined;
-  return bySlug.get(slug) ?? legacyListicle(slug);
+  return bySlug.get(slug) ?? placeholderListicle(slug);
 }
 
-export function listicleSlugs(): string[] {
-  return Array.from(bySlug.keys());
-}
-
-/** Every routable listicle: JSON pages plus legacy categories not held back as drafts. */
+/** Every routable listicle: JSON pages plus every specialism not held back as drafts. */
 export function publishedListicleSlugs(): string[] {
   const slugs = new Set(bySlug.keys());
-  for (const category of legacyCategories) {
+  for (const category of categories) {
     if (!draftSlugs.has(category.slug)) slugs.add(category.slug);
   }
   return Array.from(slugs);
@@ -171,7 +105,7 @@ export function getFeaturedListicleAgencies(limit = 6): ListicleAgency[] {
   return all.sort((a, b) => a.rank - b.rank).slice(0, limit);
 }
 
-export type AgencyPlacement = {
+type AgencyPlacement = {
   slug: string;
   name: string;
   rank: number;
@@ -225,7 +159,7 @@ export function getRelatedListicles(
       count: (sub.agencies ?? []).length,
     }));
 
-  const fromLegacy = legacyCategories
+  const placeholders = categories
     .filter(
       (category) =>
         slugify(category.group) === listicle.categorySlug &&
@@ -236,19 +170,10 @@ export function getRelatedListicles(
     .map((category) => ({
       slug: category.slug,
       name: category.name,
-      count: legacyAgencies.filter((agency) =>
-        agency.categories.includes(category.slug),
-      ).length,
+      count: 0,
     }));
 
-  return [...fromJson, ...fromLegacy].slice(0, limit);
+  return [...fromJson, ...placeholders].slice(0, limit);
 }
 
-export { file as listicleSource };
 export * from "./types";
-export {
-  BADGES,
-  PLATFORMS,
-  TEAM_SIZE_BUCKETS,
-  DEFAULT_LISTS,
-} from "./normalize";

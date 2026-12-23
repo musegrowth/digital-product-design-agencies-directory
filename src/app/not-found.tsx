@@ -6,7 +6,7 @@ import { Container } from "@/components/ui/container";
 
 const suggestions = [
   { label: "Browse all specialisms", href: "/categories", icon: Compass },
-  { label: "Search design agencies", href: "/search", icon: Search },
+  { label: "Search design agencies", href: "/agencies", icon: Search },
   { label: "Back to home", href: "/", icon: Home },
 ];
 

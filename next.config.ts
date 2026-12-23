@@ -16,13 +16,14 @@ const nextConfig: NextConfig = {
       { source: "/top-lists", destination: "/categories/services", permanent: true },
       // Pricing was removed; agencies apply through List your agency.
       { source: "/pricing", destination: "/list-your-agency", permanent: true },
+      // Sign in was removed; there are no accounts.
+      { source: "/login", destination: "/", permanent: true },
+      // Search moved into the navbar and the agencies page filters.
+      { source: "/search", destination: "/agencies", permanent: true },
+      // The team workspace and rewards pages were removed with accounts and pricing.
+      { source: "/for-enterprises", destination: "/submit-project", permanent: true },
+      { source: "/for-enterprises/rewards", destination: "/submit-project", permanent: true },
     ];
-  },
-  images: {
-    remotePatterns: [
-      { protocol: "https", hostname: "images.unsplash.com" },
-      { protocol: "https", hostname: "avatar.vercel.sh" },
-    ],
   },
 };
 

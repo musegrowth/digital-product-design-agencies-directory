@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /* Entrances: 12px of travel over 300ms with ease-out, staggered 100ms apart. */
-export const fadeUp: Variants = {
+const fadeUp: Variants = {
   hidden: { opacity: 0, y: 12 },
   visible: {
     opacity: 1,
@@ -17,12 +17,12 @@ export const fadeUp: Variants = {
   },
 };
 
-export const fadeIn: Variants = {
+const fadeIn: Variants = {
   hidden: { opacity: 0 },
   visible: { opacity: 1, transition: { duration: 0.3, ease: EASE } },
 };
 
-export const scaleIn: Variants = {
+const scaleIn: Variants = {
   hidden: { opacity: 0, scale: 0.96, y: 12 },
   visible: {
     opacity: 1,

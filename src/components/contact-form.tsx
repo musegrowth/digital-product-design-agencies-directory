@@ -1,15 +1,14 @@
 "use client";
 
-import * as React from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 
-import { siteConfig } from "@/lib/data/site";
+import { EnquiryFallback, Honeypot, useEnquiry } from "@/components/enquiry";
 import { Button } from "@/components/ui/button";
 import { Input, Select, Textarea } from "@/components/ui/input";
 
 const topics = [
-  "Enterprise plan enquiry",
+  "Hiring a design agency",
   "Agency listing application",
   "Correction to a listing",
   "Press or research",
@@ -17,23 +16,7 @@ const topics = [
 ];
 
 export function ContactForm() {
-  const [status, setStatus] = React.useState<
-    "idle" | "sending" | "sent" | "error"
-  >("idle");
-
-  const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (status === "sending") return;
-    setStatus("sending");
-    try {
-      // Wire this to your API route or CRM. Simulated here for the front end;
-      // throw (or reject) on a failed request to show the error message.
-      await new Promise((resolve) => window.setTimeout(resolve, 900));
-      setStatus("sent");
-    } catch {
-      setStatus("error");
-    }
-  };
+  const { status, values, onSubmit, reset } = useEnquiry("contact");
 
   return (
     <div className="rounded-2xl border border-border bg-elevated p-6 shadow-soft sm:rounded-3xl sm:p-8">
@@ -64,7 +47,7 @@ export function ContactForm() {
             <Button
               size="md"
               variant="outline"
-              onClick={() => setStatus("idle")}
+              onClick={reset}
               className="mt-6"
             >
               Send another message
@@ -78,8 +61,9 @@ export function ContactForm() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
             onSubmit={onSubmit}
-            className="flex flex-col gap-5"
+            className="relative flex flex-col gap-5"
           >
+            <Honeypot />
             <div className="grid gap-5 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5">
                 <label
@@ -143,21 +127,7 @@ export function ContactForm() {
               />
             </div>
 
-            {status === "error" ? (
-              <p
-                role="alert"
-                className="rounded-2xl border border-danger/30 bg-danger/10 p-4 text-sm leading-relaxed text-foreground"
-              >
-                Message not sent. Check your connection and try again, or email{" "}
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="font-medium underline underline-offset-2"
-                >
-                  {siteConfig.email}
-                </a>
-                .
-              </p>
-            ) : null}
+            {status === "error" ? <EnquiryFallback kind="contact" values={values} /> : null}
 
             <Button
               type="submit"

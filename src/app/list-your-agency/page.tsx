@@ -95,11 +95,6 @@ const agencyFaq = [
       "Most applications complete in 10 to 15 business days, with reference calls being the usual bottleneck. Agencies that supply reachable references and complete documentation upfront tend to finish in under a week.",
   },
   {
-    question: "Does the free plan get a real listing?",
-    answer:
-      "Yes. Starter listings are fully verified, publicly visible, and eligible for rankings in up to three specialisms. Paid plans add specialism breadth, analytics, and lead routing, not ranking position.",
-  },
-  {
     question: "What happens if we fail verification?",
     answer:
       "You’ll receive a written explanation of which checks failed and what evidence would satisfy them. You can reapply after 60 days.",
@@ -247,7 +242,14 @@ export default function ListYourAgencyPage() {
         </Container>
       </Section>
 
-      <FAQ items={agencyFaq} />
+      <FAQ
+        items={agencyFaq}
+        banner={{
+          title: "Questions about getting listed?",
+          description:
+            "Ask us about listing your agency, the evidence we check, or how rankings work. An editor will reply.",
+        }}
+      />
 
       <CTA
         title="Apply to join the directory"

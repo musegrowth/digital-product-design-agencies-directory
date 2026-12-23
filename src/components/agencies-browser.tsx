@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useSearchParams } from "next/navigation";
 import { ChevronDown, RotateCcw, Search } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -87,16 +88,29 @@ function FilterCell({
   );
 }
 
+/**
+ * Follows ?q= in the address bar, so a search from the navbar updates the
+ * list even when this page is already open. Kept in its own component inside
+ * Suspense so the full list still renders in the static HTML.
+ */
+function QueryFromUrl({ onQuery }: { onQuery: (q: string) => void }) {
+  const q = useSearchParams().get("q");
+  React.useEffect(() => {
+    if (q !== null) onQuery(q);
+  }, [q, onQuery]);
+  return null;
+}
+
 export function AgenciesBrowser({ agencies }: { agencies: ListicleAgency[] }) {
   const [filters, setFilters] = React.useState(EMPTY);
   const set = (key: keyof typeof EMPTY) => (value: string) =>
     setFilters((current) => ({ ...current, [key]: value }));
 
   // Deep links such as /agencies?q=dubai prefill the search box.
-  React.useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get("q");
-    if (q) setFilters((current) => ({ ...current, q }));
-  }, []);
+  const applyQuery = React.useCallback(
+    (q: string) => setFilters((current) => ({ ...current, q })),
+    [],
+  );
 
   const services = React.useMemo(
     () => optionsFor(agencies, (a) => a.services),
@@ -128,6 +142,9 @@ export function AgenciesBrowser({ agencies }: { agencies: ListicleAgency[] }) {
 
   return (
     <div>
+      <React.Suspense fallback={null}>
+        <QueryFromUrl onQuery={applyQuery} />
+      </React.Suspense>
       <div
         role="search"
         className="relative z-10 -mt-9 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border shadow-lift lg:grid-cols-[minmax(0,2fr)_repeat(4,minmax(0,1fr))]"

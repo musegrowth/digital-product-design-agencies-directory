@@ -1,6 +1,7 @@
 import { slugify } from "@/lib/utils";
 import type {
   AgencyLink,
+  AgencyScores,
   AgencyLocation,
   BadgeKey,
   Facet,
@@ -11,6 +12,7 @@ import type {
   PlatformKey,
   RawAgency,
   RawCategory,
+  RawScores,
   RawList,
   RawLocation,
   RawSubCategory,
@@ -49,7 +51,7 @@ export const BADGES: Record<
 
 const BADGE_KEYS = new Set(Object.keys(BADGES) as BadgeKey[]);
 
-export const PLATFORMS: {
+const PLATFORMS: {
   key: PlatformKey;
   label: string;
   field: keyof RawAgency;
@@ -60,14 +62,14 @@ export const PLATFORMS: {
   { key: "designrush", label: "DesignRush", field: "designrush_url" },
 ];
 
-export const DEFAULT_LISTS: RawList[] = [
+const DEFAULT_LISTS: RawList[] = [
   { key: "top-lists", label: "Full ranking", limit: null },
   { key: "top-10", label: "Top 10", limit: 10 },
   { key: "top-25", label: "Top 25", limit: 25 },
   { key: "top-50", label: "Top 50", limit: 50 },
 ];
 
-export const DEFAULT_SUMMARIZE_PROMPT =
+const DEFAULT_SUMMARIZE_PROMPT =
   "Read {{URL}} and summarise it for me: the highest-ranked digital product design agencies and what each is known for, how the ranking is decided, the typical team sizes and price bands, and what I should check before shortlisting a design partner.";
 
 const FALLBACK_GRADIENTS = [
@@ -94,7 +96,7 @@ function initialsFrom(name: string): string {
   return `${words[0]![0]}${words[1]![0]}`.toUpperCase();
 }
 
-export function normalizeLocation(raw: RawLocation | undefined): AgencyLocation {
+function normalizeLocation(raw: RawLocation | undefined): AgencyLocation {
   if (typeof raw === "string") {
     const parts = raw
       .split(",")
@@ -125,7 +127,7 @@ export function normalizeLocation(raw: RawLocation | undefined): AgencyLocation 
 }
 
 /** Uses the explicit bucket when present, otherwise parses the display range. */
-export function resolveTeamSizeBucket(
+function resolveTeamSizeBucket(
   bucket: string | undefined,
   display: string | undefined,
 ): TeamSizeBucket {
@@ -169,7 +171,7 @@ function normalizeLinks(agency: RawAgency): AgencyLink[] {
   });
 }
 
-export function normalizeAgency(raw: RawAgency, index: number): ListicleAgency {
+function normalizeAgency(raw: RawAgency, index: number): ListicleAgency {
   const name = raw.agency_title.trim();
   const slug = (raw.slug ?? slugify(name)).trim();
   const location = normalizeLocation(raw.location);
@@ -201,9 +203,11 @@ export function normalizeAgency(raw: RawAgency, index: number): ListicleAgency {
     founded: raw.founded,
     minProject: raw.min_project,
     hourlyRate: raw.hourly_rate,
+    pricingModel: raw.pricing_model?.trim() || undefined,
     rating: raw.rating,
     reviews: raw.reviews,
     ratingSource: raw.rating_source?.trim() || undefined,
+    scores: normalizeScores(raw.scores),
     badges,
     services,
     industries,
@@ -240,7 +244,7 @@ function countBy<T>(items: T[], pick: (item: T) => string[]): Map<string, number
   return counts;
 }
 
-export function buildFacets(agencies: ListicleAgency[]): Listicle["facets"] {
+function buildFacets(agencies: ListicleAgency[]): Listicle["facets"] {
   const teamCounts = countBy(agencies, (agency) => [agency.teamSizeBucket]);
   const locationCounts = countBy(agencies, (agency) => [agency.location.state]);
   const serviceCounts = countBy(agencies, (agency) => agency.services);
@@ -345,4 +349,24 @@ export function normalizeListicle(
     agencies,
     facets: buildFacets(agencies),
   };
+}
+
+/** Keeps only finite scores in the 0 to 10 range, rounded to one decimal. */
+function score(value: unknown): number | undefined {
+  if (typeof value !== "number" || !Number.isFinite(value)) return undefined;
+  if (value < 0 || value > 10) return undefined;
+  return Math.round(value * 10) / 10;
+}
+
+function normalizeScores(raw: RawScores | undefined): AgencyScores {
+  const design = score(raw?.design_taste);
+  const process = score(raw?.process);
+  const results = score(raw?.results);
+  const team = score(raw?.team_depth);
+  const parts = [design, process, results, team];
+  const complete = parts.every((part) => part !== undefined);
+  const average = complete
+    ? Math.round(((parts as number[]).reduce((sum, part) => sum + part, 0) / parts.length) * 10) / 10
+    : undefined;
+  return { design, process, results, team, total: score(raw?.total) ?? average };
 }

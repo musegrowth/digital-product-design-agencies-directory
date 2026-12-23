@@ -1,4 +1,4 @@
-import { Check, Quote, TriangleAlert } from "lucide-react";
+import { Check, Quote } from "lucide-react";
 
 import { hiringGuide } from "@/lib/data/marketing";
 import { cn } from "@/lib/utils";
@@ -83,14 +83,14 @@ export function HiringGuide() {
                     </span>
                     <h3
                       id={`guide-${topic.id}-title`}
-                      className="min-w-0 text-lg font-semibold leading-snug text-foreground sm:text-xl"
+                      className="min-w-0 text-lg font-semibold leading-snug text-foreground"
                     >
                       <span className="sr-only">{`${index + 1}. `}</span>
                       {topic.title}
                     </h3>
                   </div>
 
-                  <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted-foreground">
+                  <p className="mt-3 text-base leading-relaxed text-muted-foreground">
                     {topic.body}
                   </p>
 
@@ -138,21 +138,10 @@ export function HiringGuide() {
                       <Quote aria-hidden className="size-3.5 fill-cta text-cta" />
                       Question to ask
                     </figcaption>
-                    <blockquote className="relative mt-2 text-[0.9375rem] font-medium leading-relaxed text-white sm:text-base">
+                    <blockquote className="relative mt-2 text-base font-medium leading-relaxed text-white">
                       {topic.question}
                     </blockquote>
                   </figure>
-
-                  <div className="mt-3 flex items-start gap-2.5 rounded-xl bg-cta-soft px-4 py-3 sm:px-5">
-                    <TriangleAlert
-                      aria-hidden
-                      className="mt-0.5 size-4 shrink-0 text-cta-soft-foreground"
-                    />
-                    <p className="text-sm leading-relaxed text-foreground">
-                      <span className="font-bold text-cta-soft-foreground">Warning sign: </span>
-                      {topic.redFlag}
-                    </p>
-                  </div>
                 </article>
               </StaggerItem>
             ))}

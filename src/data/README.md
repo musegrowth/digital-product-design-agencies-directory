@@ -87,7 +87,7 @@ missing field hides its UI element rather than rendering an empty box.
 | Field | Type | Notes |
 | --- | --- | --- |
 | `agency_title` | string | **Required.** The card headline. |
-| `slug` | string | Defaults to a slug derived from `agency_title`. If it matches an agency in `src/lib/data/agencies.ts`, the card links to that on-site profile; otherwise it links to `website_url`. |
+| `slug` | string | Defaults to a slug derived from `agency_title`. The agency’s profile page is `/agencies/<slug>`. |
 | `rank` | number | Sort order and the number chip. Defaults to array position. |
 | `flag` | string | Not rendered: Windows cannot draw flag emoji, so the card always uses a pin icon. Kept for compatibility. |
 | `logo` | `{ initials, gradient, url }` | `url` is a square image, e.g. `"/logos/musemind.png"` in `public/logos/`. `gradient` is a Tailwind gradient pair, e.g. `"from-emerald-400 to-teal-600"`. `initials` defaults to the first letters of the name. |
@@ -98,8 +98,10 @@ missing field hides its UI element rather than rendering an empty box.
 | `team_size_bucket` | enum | `boutique \| small \| medium \| large \| enterprise`. If omitted it is derived from the first number in `team_size` (`<10` boutique, `<50` small, `<250` medium, `<1000` large, else enterprise). |
 | `founded` | number | Shown as "Est. 2019". |
 | `min_project`, `hourly_rate` | string | Reserved for the profile page. |
+| `pricing_model` | string | How the agency charges, e.g. `"Project-based, monthly retainer"`. Shown in the home comparison table; left out, it shows "Not listed". |
 | `rating`, `reviews` | number | Rendered in the card header. Omit both and the card says "Not yet rated". |
 | `rating_source` | string | Where the rating comes from, e.g. `"Clutch"`, shown as "50 reviews on Clutch". |
+| `scores` | object | Editorial scores out of 10 for the home comparison table: `design_taste`, `process`, `results`, `team_depth`. `total` is optional; leave it out and the site shows the average of the four. Any score left out shows as "Not scored". |
 | `badges` | string[] | `verified`, `linkedin_verified`, `top_rated`, `google_partner`, `aws_partner`, `enterprise_ready`. Unknown keys are ignored. `verified` feeds the sidebar's Quick Stats count. |
 | `services` | string[] | Service tag pills. All of them show. |
 | `industries` | string[] | Search-only today. |
@@ -137,7 +139,6 @@ can never drift from the content:
 
 ## Categories not in this file
 
-Any `/categories/[slug]` not present here still renders the same page, sourced
-from the legacy `src/lib/data/categories.ts` + `agencies.ts` datasets adapted
-into this shape. Migrating a category is therefore additive: author it here and
-the JSON wins.
+Any `/categories/[slug]` not present here still renders the same page, in
+its "Ranking in progress" state, using the text in `src/lib/data/categories.ts`.
+Add the category here and the ranking replaces it.

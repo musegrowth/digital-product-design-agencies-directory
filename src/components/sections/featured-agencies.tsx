@@ -1,12 +1,27 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BadgeCheck,
+  Ban,
+  MapPin,
+  UserCheck,
+  type LucideIcon,
+} from "lucide-react";
 
 import { getFeaturedListicleAgencies } from "@/lib/listicle";
+import { trustSignals } from "@/lib/data/site";
 import type { ListicleAgency } from "@/lib/listicle/types";
 import { Container, Section } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Stagger, StaggerItem } from "@/components/ui/reveal";
 import { AgencyLogo } from "@/components/listicle/agency-card";
+
+const trustIcons: Record<(typeof trustSignals)[number], LucideIcon> = {
+  "No pay-to-play": Ban,
+  "Human-curated": UserCheck,
+  "Verified credentials": BadgeCheck,
+};
 
 function FeaturedAgencyCard({ agency }: { agency: ListicleAgency }) {
   const place = agency.location.city || agency.location.state;
@@ -92,15 +107,24 @@ export function FeaturedAgencies() {
             align="left"
             title="Featured agencies"
             description="Top-ranked digital product design agencies, picked by our editors for portfolio quality and client evidence."
-          />
-
-          <Link
-            href="/categories/ui-ux-design"
-            className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-foreground underline decoration-cta decoration-2 underline-offset-[6px] transition-colors hover:text-accent"
           >
-            View the full ranking
-            <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-          </Link>
+            <ul className="flex flex-wrap items-center gap-2.5">
+              {trustSignals.map((signal) => {
+                const Icon = trustIcons[signal];
+                return (
+                  <li
+                    key={signal}
+                    className="inline-flex items-center gap-2 rounded-full border border-border bg-elevated py-1.5 pl-1.5 pr-3.5 text-sm font-semibold text-foreground shadow-soft"
+                  >
+                    <span className="grid size-6 place-items-center rounded-full bg-accent text-accent-foreground">
+                      <Icon aria-hidden className="size-3.5" />
+                    </span>
+                    {signal}
+                  </li>
+                );
+              })}
+            </ul>
+          </SectionHeading>
         </div>
 
         <Stagger

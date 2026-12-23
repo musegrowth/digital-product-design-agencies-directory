@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, Inter_Tight, Instrument_Serif } from "next/font/google";
 
 import "./globals.css";
 
 import { siteConfig } from "@/lib/data/site";
-import { ThemeProvider } from "@/components/theme-provider";
+import { MotionProvider } from "@/components/motion-provider";
 import { Navbar } from "@/components/layout/navbar";
+import { buildSearchItems } from "@/lib/search-items";
 import { Footer } from "@/components/layout/footer";
 
 const inter = Inter({
@@ -14,11 +15,21 @@ const inter = Inter({
   display: "swap",
 });
 
-const display = Space_Grotesk({
+/** Headings, labels and buttons. */
+const display = Inter_Tight({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  variable: "--font-inter-tight",
   display: "swap",
-  weight: ["600", "700"],
+  weight: ["400", "500", "600", "700"],
+});
+
+/** Sparing italic accent, e.g. the highlighted words in the hero heading. */
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+  weight: "400",
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
@@ -54,10 +65,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#10121a" },
-  ],
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({
@@ -66,30 +74,24 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${display.variable}`}
+      className={`${inter.variable} ${display.variable} ${serif.variable}`}
       // Tells Next.js to pause smooth scrolling during route changes.
       data-scroll-behavior="smooth"
-      suppressHydrationWarning
     >
       <body className="min-h-dvh antialiased">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="light"
-          enableSystem
-          disableTransitionOnChange
-        >
+        <MotionProvider>
           <a
             href="#main"
             className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:text-primary-foreground"
           >
             Skip to content
           </a>
-          <Navbar />
+          <Navbar searchItems={buildSearchItems()} />
           <main id="main" className="relative">
             {children}
           </main>
           <Footer />
-        </ThemeProvider>
+        </MotionProvider>
       </body>
     </html>
   );

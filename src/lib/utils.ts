@@ -13,7 +13,3 @@ export function slugify(value: string): string {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 }
-
-export function formatCompact(value: number): string {
-  return new Intl.NumberFormat("en-US", { notation: "compact" }).format(value);
-}

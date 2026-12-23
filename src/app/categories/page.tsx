@@ -87,7 +87,7 @@ export default function DirectoryPage() {
               <div className="flex items-baseline justify-between gap-4 border-b border-border pb-4">
                 <h2
                   id={`${groupId(group)}-heading`}
-                  className="text-2xl font-bold sm:text-3xl"
+                  className="text-3xl font-bold leading-[1.1] tracking-display sm:text-4xl"
                 >
                   {group}
                 </h2>
@@ -115,12 +115,12 @@ export default function DirectoryPage() {
               className="scroll-mt-28"
             >
               <div className="flex items-baseline justify-between gap-4 border-b border-border pb-4">
-                <h2 id="agencies-heading" className="text-2xl font-bold sm:text-3xl">
+                <h2 id="agencies-heading" className="text-3xl font-bold leading-[1.1] tracking-display sm:text-4xl">
                   Agencies A–Z
                 </h2>
                 <Link
                   href="/agencies"
-                  className="group inline-flex items-center gap-1 text-sm font-bold text-foreground underline decoration-cta decoration-2 underline-offset-[6px] hover:text-accent"
+                  className="group inline-flex items-center gap-1 font-display text-sm font-semibold text-foreground underline decoration-cta decoration-2 underline-offset-[6px] hover:text-accent"
                 >
                   All agencies
                   <ArrowRight

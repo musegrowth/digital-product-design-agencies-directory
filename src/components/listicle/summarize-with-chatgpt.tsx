@@ -64,7 +64,7 @@ export function SummarizeWithChatGPT({
         <button
           type="button"
           onClick={copy}
-          className="inline-flex h-10 items-center gap-1.5 rounded-sm border border-border-strong bg-background ps-3.5 pe-4 text-sm font-bold text-foreground transition-colors hover:border-accent/50 hover:text-accent [&_svg]:stroke-2"
+          className="inline-flex h-10 items-center gap-1.5 rounded-sm border border-border-strong bg-background ps-3.5 pe-4 font-display text-sm font-semibold text-foreground transition-colors hover:border-accent/50 hover:text-accent [&_svg]:stroke-2"
         >
           {copied ? (
             <Check aria-hidden className="size-3.5 text-success" />
@@ -82,7 +82,7 @@ export function SummarizeWithChatGPT({
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-10 items-center gap-1.5 rounded-sm border border-transparent bg-primary ps-4 pe-3.5 text-sm font-bold text-primary-foreground transition-colors hover:bg-accent-strong [&_svg]:stroke-2"
+          className="inline-flex h-10 items-center gap-1.5 rounded-sm border border-transparent bg-primary ps-4 pe-3.5 font-display text-sm font-semibold text-primary-foreground transition-colors hover:bg-accent-strong [&_svg]:stroke-2"
         >
           Open in ChatGPT
           <ArrowUpRight aria-hidden className="size-3.5" />

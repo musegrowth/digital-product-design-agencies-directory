@@ -1,49 +1,50 @@
 "use client";
 
-import * as React from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Loader2 } from "lucide-react";
 
+import { EnquiryFallback, Honeypot, useEnquiry } from "@/components/enquiry";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 export function NewsletterForm() {
-  const [subscribed, setSubscribed] = React.useState<string | null>(null);
+  const { status, values, onSubmit } = useEnquiry("newsletter");
 
-  const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const email = String(data.get("email") ?? "").trim();
-    // Wire this to your newsletter provider. Simulated here for the front end.
-    setSubscribed(email);
-  };
-
-  if (subscribed) {
+  if (status === "sent") {
     return (
       <p role="status" className="mt-3 text-xs text-muted-foreground">
-        Subscribed. We’ll send the next update to{" "}
-        <span className="font-medium text-foreground">{subscribed}</span>.
+        Thanks. We’ve received your sign-up for{" "}
+        <span className="font-medium text-foreground">{values.email}</span>.
       </p>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-3 flex flex-col gap-2 sm:flex-row">
-      <label htmlFor="newsletter-email" className="sr-only">
-        Work email
-      </label>
-      <Input
-        id="newsletter-email"
-        name="email"
-        type="email"
-        required
-        autoComplete="email"
-        placeholder="you@company.com"
-        className="sm:flex-1"
-      />
-      <Button type="submit" size="md" className="shrink-0">
-        Subscribe
-        <ArrowRight />
-      </Button>
+    <form onSubmit={onSubmit} className="relative mt-3 flex flex-col gap-3">
+      <Honeypot />
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <label htmlFor="newsletter-email" className="sr-only">
+          Work email
+        </label>
+        <Input
+          id="newsletter-email"
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          placeholder="you@company.com"
+          className="sm:flex-1"
+        />
+        <Button
+          type="submit"
+          size="md"
+          aria-disabled={status === "sending"}
+          className="shrink-0"
+        >
+          Subscribe
+          {status === "sending" ? <Loader2 className="animate-spin" /> : <ArrowRight />}
+        </Button>
+      </div>
+      {status === "error" ? <EnquiryFallback kind="newsletter" values={values} /> : null}
     </form>
   );
 }

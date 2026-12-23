@@ -65,7 +65,7 @@ export default async function CategoryPage({ params }: PageProps) {
 
   if (!listicle) notFound();
 
-  const legacyCategory = getCategory(slug);
+  const category = getCategory(slug);
   const related = getRelatedListicles(listicle);
   const stats = serviceStats(listicle.agencies);
   const top = [...listicle.agencies]
@@ -193,9 +193,9 @@ export default async function CategoryPage({ params }: PageProps) {
           </dl>
         ) : (
           <div className="flex flex-wrap items-center gap-2.5">
-            {legacyCategory ? (
+            {category ? (
               <span className="inline-flex items-center gap-2 rounded-full border border-border bg-elevated px-3.5 py-2 text-sm text-foreground">
-                <legacyCategory.icon className="size-4 text-accent" />
+                <category.icon className="size-4 text-accent" />
                 {listicle.categoryName}
               </span>
             ) : null}

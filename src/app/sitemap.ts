@@ -9,21 +9,17 @@ const staticRoutes = [
   "/categories/services",
   "/agencies",
   "/how-we-rank",
-  "/for-enterprises",
-  "/for-enterprises/rewards",
-  "/search",
   "/submit-project",
   "/list-your-agency",
   "/contact",
   "/privacy",
   "/terms",
-  "/login",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
-  // Listicle pages authored in listicles.json plus every legacy category route
+  // Listicle pages authored in listicles.json plus every specialism route
   // that has not been held back as a draft.
   const categoryRoutes = publishedListicleSlugs();
 

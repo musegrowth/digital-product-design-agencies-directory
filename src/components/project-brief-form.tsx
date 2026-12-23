@@ -1,11 +1,12 @@
 "use client";
 
-import * as React from "react";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Loader2, Send } from "lucide-react";
 
 import { categories } from "@/lib/data/categories";
+import { EnquiryFallback, Honeypot, useEnquiry } from "@/components/enquiry";
 import { Button } from "@/components/ui/button";
 import { Input, Select, Textarea } from "@/components/ui/input";
 
@@ -35,7 +36,7 @@ function Field({
   label: string;
   htmlFor: string;
   hint?: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   return (
     <div className="flex flex-col gap-1.5">
@@ -56,23 +57,7 @@ function Field({
 }
 
 export function ProjectBriefForm() {
-  const [status, setStatus] = React.useState<
-    "idle" | "sending" | "sent" | "error"
-  >("idle");
-
-  const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (status === "sending") return;
-    setStatus("sending");
-    try {
-      // Wire this to your API route or CRM. Simulated here for the front end;
-      // throw (or reject) on a failed request to show the error message.
-      await new Promise((resolve) => window.setTimeout(resolve, 900));
-      setStatus("sent");
-    } catch {
-      setStatus("error");
-    }
-  };
+  const { status, values, onSubmit, reset } = useEnquiry("project");
 
   return (
     <div className="rounded-2xl border border-border bg-elevated p-6 shadow-soft sm:rounded-3xl sm:p-8">
@@ -112,7 +97,7 @@ export function ProjectBriefForm() {
               <Button
                 size="md"
                 variant="outline"
-                onClick={() => setStatus("idle")}
+                onClick={reset}
               >
                 Submit another project
               </Button>
@@ -126,8 +111,9 @@ export function ProjectBriefForm() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
             onSubmit={onSubmit}
-            className="flex flex-col gap-5"
+            className="relative flex flex-col gap-5"
           >
+            <Honeypot />
             <div className="grid gap-5 sm:grid-cols-2">
               <Field label="Full name" htmlFor="name">
                 <Input id="name" name="name" autoComplete="name" required placeholder="Jane Whitfield" />
@@ -158,7 +144,7 @@ export function ProjectBriefForm() {
                     Select…
                   </option>
                   {categories.map((category) => (
-                    <option key={category.slug} value={category.slug}>
+                    <option key={category.slug} value={category.name}>
                       {category.name}
                     </option>
                   ))}
@@ -208,6 +194,7 @@ export function ProjectBriefForm() {
               <input
                 id="nda"
                 name="nda"
+                value="Yes"
                 type="checkbox"
                 className="mt-0.5 size-4 shrink-0 rounded border-border accent-[var(--primary)]"
               />
@@ -220,15 +207,7 @@ export function ProjectBriefForm() {
               </label>
             </div>
 
-            {status === "error" ? (
-              <p
-                role="alert"
-                className="rounded-2xl border border-danger/30 bg-danger/10 p-4 text-sm leading-relaxed text-foreground"
-              >
-                Project not submitted. Check your connection and try again.
-                Your answers are still here.
-              </p>
-            ) : null}
+            {status === "error" ? <EnquiryFallback kind="project" values={values} /> : null}
 
             <div className="flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs leading-relaxed text-muted-foreground sm:max-w-xs">

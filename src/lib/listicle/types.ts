@@ -55,10 +55,14 @@ export type RawAgency = {
   founded?: number;
   min_project?: string;
   hourly_rate?: string;
+  /** How the agency charges, e.g. "Project-based, monthly retainer". */
+  pricing_model?: string;
   rating?: number;
   reviews?: number;
   /** Where the rating comes from, e.g. "Clutch". Shown as "50 reviews on Clutch". */
   rating_source?: string;
+  /** Editorial scores out of 10, shown in the home comparison table. */
+  scores?: RawScores;
   badges?: string[];
   services?: string[];
   industries?: string[];
@@ -130,6 +134,24 @@ export type ListicleFile = {
 /*  Normalised (view) model: what components actually consume                 */
 /* -------------------------------------------------------------------------- */
 
+export type RawScores = {
+  design_taste?: number;
+  process?: number;
+  results?: number;
+  team_depth?: number;
+  /** Optional override; otherwise the average of the four scores. */
+  total?: number;
+};
+
+/** Scores out of 10. A missing value means "not scored yet". */
+export type AgencyScores = {
+  design?: number;
+  process?: number;
+  results?: number;
+  team?: number;
+  total?: number;
+};
+
 export type AgencyLocation = {
   city: string;
   /** State / province / region: this is the Location facet label. */
@@ -164,9 +186,11 @@ export type ListicleAgency = {
   founded?: number;
   minProject?: string;
   hourlyRate?: string;
+  pricingModel?: string;
   rating?: number;
   reviews?: number;
   ratingSource?: string;
+  scores: AgencyScores;
   badges: BadgeKey[];
   services: string[];
   industries: string[];

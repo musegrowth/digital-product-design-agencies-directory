@@ -1,8 +1,6 @@
-import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 
 import { steps } from "@/lib/data/marketing";
-import { Button } from "@/components/ui/button";
 import { Container, Section } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Stagger, StaggerItem } from "@/components/ui/reveal";
@@ -17,13 +15,6 @@ export function Steps() {
             title="From brief to shortlist in three steps"
             description="A structured way to choose a design partner that your team can review, not a list of ads."
           />
-
-          <Button asChild size="lg" className="shrink-0">
-            <Link href="/submit-project">
-              Submit a project
-              <ArrowRight />
-            </Link>
-          </Button>
         </div>
 
         <Stagger
@@ -42,10 +33,10 @@ export function Steps() {
                   </span>
                 </div>
 
-                <h3 className="mt-8 text-xl font-semibold text-foreground">
+                <h3 className="mt-8 text-lg font-semibold text-foreground">
                   {step.title}
                 </h3>
-                <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                   {step.description}
                 </p>
 

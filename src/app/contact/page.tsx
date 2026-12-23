@@ -31,10 +31,10 @@ const channels = [
     icon: FileText,
   },
   {
-    title: "Team and enterprise plans",
-    value: "Book a walkthrough",
-    href: "/for-enterprises",
-    description: "Workspace demo, security documentation, and pricing.",
+    title: "Hiring an agency",
+    value: "Submit a project",
+    href: "/submit-project",
+    description: "Send one brief and we’ll suggest agencies that fit.",
     icon: Building2,
   },
   {

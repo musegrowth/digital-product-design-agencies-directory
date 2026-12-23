@@ -10,7 +10,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-export type Step = {
+type Step = {
   number: string;
   title: string;
   description: string;
@@ -39,20 +39,19 @@ export const steps: Step[] = [
     number: "03",
     title: "Shortlist and hire",
     description:
-      "Save a shortlist, share it with your team, and send your brief to the agencies you approve.",
+      "Contact the agencies you like directly, or send us one brief and we’ll suggest a shortlist for you to approve.",
     icon: Send,
-    detail: ["Private team shortlists", "One brief, many agencies", "Response tracking"],
+    detail: ["Direct links to every agency", "One brief, matched by an editor", "You approve before we share it"],
   },
 ];
 
-export type HiringGuideTopic = {
+type HiringGuideTopic = {
   id: string;
   title: string;
   body: string;
   /** Optional side-by-side comparison, e.g. UX vs UI responsibilities. */
   compare?: { label: string; summary: string; items: string[] }[];
   question: string;
-  redFlag: string;
 };
 
 export const hiringGuide: HiringGuideTopic[] = [
@@ -62,8 +61,6 @@ export const hiringGuide: HiringGuideTopic[] = [
     body: "Research is what turns design decisions from opinions into evidence. Agencies that treat it as an optional add-on tend to redesign twice: once to launch, and again when real users struggle. A serious proposal names the research methods, how many users will take part, and what you receive at the end.",
     question:
       "Walk me through a recent research project: which methods you used, how many users you spoke to, and which design decision changed because of what you found.",
-    redFlag:
-      "Research appears as a single “discovery” line item, with no methods, participants or outputs listed.",
   },
   {
     id: "ux-vs-ui",
@@ -93,8 +90,6 @@ export const hiringGuide: HiringGuideTopic[] = [
     ],
     question:
       "Who on the team owns UX and who owns UI, and can I see the flows and wireframes behind one of the finished screens you showed me?",
-    redFlag:
-      "The portfolio shows only final screens, with no flows, wireframes or rejected options.",
   },
   {
     id: "case-studies",
@@ -102,8 +97,6 @@ export const hiringGuide: HiringGuideTopic[] = [
     body: "A screenshot shows taste. A case study shows how the agency thinks. A useful one states the problem, the constraints, the agency’s exact role, the process, and what changed after launch, with numbers where the client allows it.",
     question:
       "For this case study, what exactly did your team do, what did the client’s team do, and what changed after launch?",
-    redFlag:
-      "Results with no baseline, such as “increased conversions”, or work the client’s in-house team mostly did.",
   },
   {
     id: "team",
@@ -111,8 +104,6 @@ export const hiringGuide: HiringGuideTopic[] = [
     body: "Senior designers often run the pitch while junior staff or freelancers deliver the project. That can work well, but only if you know before you sign. Ask for names, roles, seniority, and how much of each person’s week your project gets.",
     question:
       "Who will work on our project day to day, how much of their week is ours, and will any of the work be subcontracted?",
-    redFlag:
-      "The agency cannot name the delivery team until after the contract is signed.",
   },
   {
     id: "handoff",
@@ -120,12 +111,10 @@ export const hiringGuide: HiringGuideTopic[] = [
     body: "Most disputes start with things nobody wrote down. The contract should list the deliverables (design files, prototypes, design system), the number of revision rounds, how developers are supported during build, and when ownership of the source files passes to you.",
     question:
       "What exactly do we receive at the end, who owns the source files, and how do you support our developers during build?",
-    redFlag:
-      "A fixed price with no defined deliverables or revision limits, or source files kept in the agency’s own account.",
   },
 ];
 
-export type RankingFactor = {
+type RankingFactor = {
   name: string;
   weight: number;
   description: string;
@@ -174,7 +163,7 @@ export const faqs = [
   {
     question: "Is Digital Product Design Agencies free for companies hiring a design agency?",
     answer:
-      "Yes. Browsing rankings, comparing agencies, building shortlists, and submitting a project brief are free for buyers. We never charge for access to rankings or verification notes.",
+      "Yes. Browsing rankings, comparing agencies, and submitting a project brief are free for buyers. We never charge for access to rankings or verification notes.",
   },
   {
     question: "How do design agencies get listed?",
@@ -184,7 +173,7 @@ export const faqs = [
   {
     question: "Can an agency pay to rank higher?",
     answer:
-      "No. Position in every ranking comes only from our published scoring model. Paid plans add profile depth, analytics, and lead routing. They never change ranking position, and every commercial relationship is marked on the profile.",
+      "No. Position in every ranking comes only from our published scoring model, and there is no paid placement anywhere in the directory.",
   },
   {
     question: "How do you judge design quality?",
@@ -207,19 +196,3 @@ export const faqs = [
       "Review directories rank largely on review volume and sponsorship, and showcase sites rank on visual appeal. We rank on verified client evidence and the design process behind the work, we do not sell position, and an editor reviews every agency before it is ranked.",
   },
 ];
-
-export const clientLogos = [
-  "Meridian",
-  "Northsound",
-  "Cavendish",
-  "Halcyon",
-  "Portside",
-  "Stanton Group",
-  "Arcus Health",
-  "Ferrous",
-  "Bluecourt",
-  "Kestrel",
-  "Norvik",
-  "Tidewater",
-] as const;
-

@@ -1,6 +1,3 @@
-import { categories, categoryGroups } from "@/lib/data/categories";
-import { rankingFactors } from "@/lib/data/marketing";
-
 export const siteConfig = {
   name: "Digital Product Design Agencies",
   tagline: "Find the Top Digital Product Design Agencies",
@@ -8,40 +5,17 @@ export const siteConfig = {
     "The curated directory of digital product design agencies. Compare product, web, and mobile design partners on portfolio quality, verified client evidence, and a public ranking method.",
   url: "https://digitalproductdesignagencies.com",
   email: "contact@digitalproductdesignagencies.com",
-  ogImage: "/opengraph-image",
-  links: {
-    twitter: "https://twitter.com/digitalproductdesignagencies",
-    linkedin: "https://linkedin.com/company/digitalproductdesignagencies",
-    github: "https://github.com/digitalproductdesignagencies",
-    youtube: "https://youtube.com/@digitalproductdesignagencies",
-  },
 } as const;
 
-export type NavItem = {
-  label: string;
-  href: string;
-  description?: string;
-};
+type NavLink = { label: string; href: string };
 
-export type NavGroup = {
-  label: string;
-  href?: string;
-  items?: NavItem[];
-};
-
-export const mainNav: NavGroup[] = [
+export const mainNav: NavLink[] = [
   { label: "Categories", href: "/categories" },
   { label: "Agencies", href: "/agencies" },
   { label: "How We Rank", href: "/how-we-rank" },
 ];
 
-export const stats = [
-  { value: String(categories.length), label: "Design Specialisms", hint: `Across ${categoryGroups.length} groups` },
-  { value: String(rankingFactors.length), label: "Scored Ranking Factors", hint: "Published in full" },
-  { value: "100%", label: "Human-Curated Listings", hint: "No pay-to-play", highlight: true },
-] as const;
-
-export const footerNav: { title: string; links: NavItem[] }[] = [
+export const footerNav: { title: string; links: NavLink[] }[] = [
   {
     title: "Popular Categories",
     links: [
@@ -58,7 +32,6 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
     links: [
       { label: "Categories", href: "/categories" },
       { label: "All Agencies", href: "/agencies" },
-      { label: "Search Agencies", href: "/search" },
     ],
   },
   {

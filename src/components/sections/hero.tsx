@@ -1,13 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
 
-import { trustSignals } from "@/lib/data/site";
-import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { HeroSearch, type HeroSearchItem } from "@/components/sections/hero-search";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -21,7 +16,7 @@ const item = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.3, ease: EASE } },
 };
 
-export function Hero({ searchItems }: { searchItems: HeroSearchItem[] }) {
+export function Hero() {
   return (
     <section className="relative isolate z-10 bg-ink pb-16 pt-32 text-white sm:pb-20 sm:pt-40 lg:pb-24 lg:pt-48">
 
@@ -38,7 +33,9 @@ export function Hero({ searchItems }: { searchItems: HeroSearchItem[] }) {
           >
             Find the top{" "}
             <span className="relative inline-block">
-              <span>digital product</span>
+              <span className="font-serif font-normal italic tracking-normal">
+                digital product
+              </span>
               <svg
                 aria-hidden
                 viewBox="0 0 300 12"
@@ -69,54 +66,6 @@ export function Hero({ searchItems }: { searchItems: HeroSearchItem[] }) {
             read in full. Shortlist the studios that fit your brief.
           </motion.p>
 
-          <motion.div variants={item} className="relative z-20 mt-9 flex w-full justify-center">
-            <HeroSearch items={searchItems} />
-          </motion.div>
-
-          <motion.div
-            variants={item}
-            className="mt-6 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row"
-          >
-            <div className="group relative w-full sm:w-auto">
-              <Button
-                asChild
-                variant="outline-light"
-                size="lg"
-                className="relative w-full sm:w-auto"
-              >
-                <Link href="/categories/ui-ux-design">
-                  Browse top agencies
-                  <ArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
-                </Link>
-              </Button>
-            </div>
-
-            <Button
-              asChild
-              variant="outline-light"
-              size="lg"
-              className="w-full sm:w-auto"
-            >
-              <Link href="/how-we-rank">
-                Our Methodology
-              </Link>
-            </Button>
-          </motion.div>
-
-          <motion.ul
-            variants={item}
-            className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3"
-          >
-            {trustSignals.map((signal) => (
-              <li
-                key={signal}
-                className="flex items-center gap-2 text-sm text-white/90"
-              >
-                <CheckCircle2 className="size-4 text-white" />
-                {signal}
-              </li>
-            ))}
-          </motion.ul>
         </motion.div>
       </Container>
     </section>

@@ -31,7 +31,7 @@ export default function DirectoryServicesPage() {
         <Container size="wide" className="flex flex-col gap-16">
           {servicesByGroup().map(({ group, services }) => (
             <section key={group} aria-label={group}>
-              <h2 className="text-2xl font-bold sm:text-3xl">{group}</h2>
+              <h2 className="text-3xl font-bold leading-[1.1] tracking-display sm:text-4xl">{group}</h2>
 
               <ul className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
                 {services.map((category) => (
@@ -44,7 +44,7 @@ export default function DirectoryServicesPage() {
                         <category.icon aria-hidden className="size-5" />
                       </span>
 
-                      <span className="mt-5 text-lg font-semibold leading-snug text-foreground transition-colors group-hover:text-accent">
+                      <span className="mt-5 font-display text-lg font-semibold leading-snug text-foreground transition-colors group-hover:text-accent">
                         {category.name} agencies
                       </span>
                       <span className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">

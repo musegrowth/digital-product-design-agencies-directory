@@ -15,7 +15,7 @@ function AccordionItem({
   return (
     <AccordionPrimitive.Item
       className={cn(
-        "group rounded-2xl border border-border bg-elevated px-5 transition-colors duration-200 data-[state=open]:border-border-strong data-[state=open]:bg-surface sm:px-6",
+        "group border-b border-border",
         className,
       )}
       {...props}
@@ -32,15 +32,17 @@ function AccordionTrigger({
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
         className={cn(
-          "flex flex-1 items-center justify-between gap-4 py-5 text-left text-base font-medium text-foreground transition-colors hover:text-foreground/80",
+          "flex flex-1 items-center justify-between gap-6 py-6 text-left font-display text-base font-semibold tracking-normal text-foreground transition-colors [text-wrap:pretty] hover:text-accent sm:py-7 sm:text-lg",
           className,
         )}
         {...props}
       >
         {children}
-        <span className="grid size-8 shrink-0 place-items-center rounded-full border border-border bg-background text-muted-foreground transition-[rotate,background-color,border-color,color] duration-200 group-data-[state=open]:rotate-45 group-data-[state=open]:border-transparent group-data-[state=open]:bg-primary group-data-[state=open]:text-primary-foreground">
-          <Plus className="size-4" />
-        </span>
+        <Plus
+          aria-hidden
+          strokeWidth={1.75}
+          className="size-6 shrink-0 text-foreground transition-[rotate,color] duration-200 group-data-[state=open]:rotate-45 group-data-[state=open]:text-accent"
+        />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );
@@ -63,7 +65,7 @@ function AccordionContent({
       <div className="min-h-0 overflow-hidden">
         <div
           className={cn(
-            "max-w-[60ch] pb-6 pr-10 text-base leading-relaxed text-muted-foreground",
+            "-mt-2 pb-7 pr-12 text-base leading-relaxed text-muted-foreground",
             className,
           )}
         >

@@ -205,7 +205,7 @@ export default async function AgencyPage({ params }: PageProps) {
             {/* Main column */}
             <div className="flex flex-col gap-12 lg:col-span-8">
               <section aria-labelledby="about-heading">
-                <h2 id="about-heading" className="text-2xl font-bold sm:text-3xl">
+                <h2 id="about-heading" className="text-xl font-semibold">
                   About {agency.name}
                 </h2>
                 {agency.tagline ? (
@@ -265,7 +265,7 @@ export default async function AgencyPage({ params }: PageProps) {
             <aside className="flex flex-col gap-5 lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
               {placements.length > 0 ? (
                 <section aria-labelledby="ranks-heading" className={panel}>
-                  <h2 id="ranks-heading" className="text-base font-semibold">
+                  <h2 id="ranks-heading" className="text-lg font-semibold">
                     Where it ranks
                   </h2>
                   <ul className="mt-4 flex flex-col divide-y divide-border">
@@ -299,7 +299,7 @@ export default async function AgencyPage({ params }: PageProps) {
 
               {activeLinks.length > 0 ? (
                 <section aria-labelledby="links-heading" className={panel}>
-                  <h2 id="links-heading" className="text-base font-semibold">
+                  <h2 id="links-heading" className="text-lg font-semibold">
                     Find {agency.name} online
                   </h2>
                   <ul className="mt-3 flex flex-col">
@@ -349,12 +349,12 @@ export default async function AgencyPage({ params }: PageProps) {
           {others.length > 0 ? (
             <section aria-labelledby="others-heading" className="mt-20">
               <div className="flex items-baseline justify-between gap-4">
-                <h2 id="others-heading" className="text-2xl font-bold sm:text-3xl">
+                <h2 id="others-heading" className="text-3xl font-bold leading-[1.1] tracking-display sm:text-4xl">
                   Other top agencies
                 </h2>
                 <Link
                   href="/agencies"
-                  className="text-sm font-bold text-foreground underline decoration-cta decoration-2 underline-offset-[6px] hover:text-accent"
+                  className="font-display text-sm font-semibold text-foreground underline decoration-cta decoration-2 underline-offset-[6px] hover:text-accent"
                 >
                   All agencies
                 </Link>

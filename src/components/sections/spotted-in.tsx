@@ -1,19 +1,21 @@
+import Image from "next/image";
+
 import { Container, Section } from "@/components/ui/container";
 import { Stagger, StaggerItem } from "@/components/ui/reveal";
 
-/** Platforms and publications our research draws on. Names only: no third-party logos. */
-const SOURCES = [
-  "Clutch",
-  "Awwwards",
-  "Dribbble",
-  "Behance",
-  "Nielsen Norman",
-  "UX Collective",
-  "It’s Nice That",
-  "Fast Company",
-  "App Store / Play",
-  "Google Maps",
-] as const;
+/** Platforms and publications our research draws on, each with its own site icon. */
+const SOURCES: { name: string; logos: string[] }[] = [
+  { name: "Clutch", logos: ["/sources/clutch.png"] },
+  { name: "Awwwards", logos: ["/sources/awwwards.png"] },
+  { name: "Dribbble", logos: ["/sources/dribbble.png"] },
+  { name: "Behance", logos: ["/sources/behance.png"] },
+  { name: "Nielsen Norman", logos: ["/sources/nngroup.png"] },
+  { name: "UX Collective", logos: ["/sources/uxcollective.png"] },
+  { name: "It’s Nice That", logos: ["/sources/itsnicethat.png"] },
+  { name: "Fast Company", logos: ["/sources/fastcompany.jpg"] },
+  { name: "App Store / Play", logos: ["/sources/appstore.png", "/sources/googleplay.png"] },
+  { name: "Google Maps", logos: ["/sources/googlemaps.png"] },
+];
 
 export function SpottedIn() {
   return (
@@ -36,9 +38,21 @@ export function SpottedIn() {
           className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5"
         >
           {SOURCES.map((source) => (
-            <StaggerItem key={source}>
-              <div className="grid h-14 place-items-center rounded-xl border border-border bg-elevated px-4 text-center text-sm font-semibold text-foreground shadow-soft transition-[border-color,color] duration-150 hover:border-accent/40 hover:text-accent">
-                {source}
+            <StaggerItem key={source.name}>
+              <div className="flex h-14 items-center justify-center gap-2.5 rounded-xl border border-border bg-elevated px-4 text-sm font-semibold text-foreground shadow-soft transition-[border-color,box-shadow] duration-150 hover:border-accent/40 hover:shadow-card">
+                <span className="flex shrink-0 items-center gap-1">
+                  {source.logos.map((logo) => (
+                    <Image
+                      key={logo}
+                      src={logo}
+                      alt=""
+                      width={22}
+                      height={22}
+                      className="size-[1.375rem] rounded-[5px] object-contain"
+                    />
+                  ))}
+                </span>
+                <span className="truncate">{source.name}</span>
               </div>
             </StaggerItem>
           ))}

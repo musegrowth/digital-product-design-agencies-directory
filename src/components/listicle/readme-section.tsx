@@ -79,7 +79,7 @@ export function ReadmeSection({
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
             aria-controls={contentId}
-            className="mt-5 inline-flex items-center gap-1.5 rounded-sm border border-border-strong bg-background px-4 py-2 text-sm font-bold text-foreground transition-colors hover:border-accent/50 hover:text-accent"
+            className="mt-5 inline-flex items-center gap-1.5 rounded-sm border border-border-strong bg-background px-4 py-2 font-display text-sm font-semibold text-foreground transition-colors hover:border-accent/50 hover:text-accent"
           >
             {open ? "Show less" : "Read the full overview"}
             <ChevronDown
