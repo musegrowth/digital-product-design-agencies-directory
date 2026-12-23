@@ -3,7 +3,7 @@ export const siteConfig = {
   tagline: "Find the Top Digital Product Design Agencies",
   description:
     "The curated directory of digital product design agencies. Compare product, web, and mobile design partners on portfolio quality, verified client evidence, and a public ranking method.",
-  url: "https://digitalproductdesignagencies.com",
+  url: "https://www.digitalproductdesignagencies.com",
   email: "contact@digitalproductdesignagencies.com",
 } as const;
 

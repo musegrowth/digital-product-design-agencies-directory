@@ -11,6 +11,13 @@ const nextConfig: NextConfig = {
   async redirects() {
     // Old addresses, kept working for bookmarks and search engines.
     return [
+      // The site lives on www; send the bare domain there, keeping the path.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "digitalproductdesignagencies.com" }],
+        destination: "https://www.digitalproductdesignagencies.com/:path*",
+        permanent: true,
+      },
       // The directory pages moved under /categories; one page per service.
       { source: "/directory", destination: "/categories", permanent: true },
       { source: "/directory/services", destination: "/categories/services", permanent: true },
