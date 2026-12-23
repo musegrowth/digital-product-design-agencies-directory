@@ -244,6 +244,7 @@ export default function ListYourAgencyPage() {
 
       <FAQ
         items={agencyFaq}
+        className="bg-background pt-0 sm:pt-0 lg:pt-0"
         banner={{
           title: "Questions about getting listed?",
           description:

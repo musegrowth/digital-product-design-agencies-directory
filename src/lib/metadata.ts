@@ -20,6 +20,7 @@ export function pageMetadata({
   description,
   path,
   absoluteTitle = false,
+  noindex = false,
 }: {
   /** Page title. The " | site name" suffix is added unless `absoluteTitle`. */
   title: string;
@@ -27,6 +28,8 @@ export function pageMetadata({
   /** Route path, e.g. "/agencies/musemind". Resolved against the site URL. */
   path: string;
   absoluteTitle?: boolean;
+  /** Keep the page out of search results; its links are still followed. */
+  noindex?: boolean;
 }): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} | ${siteConfig.name}`;
 
@@ -34,6 +37,7 @@ export function pageMetadata({
     title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       type: "website",
       locale: "en_US",

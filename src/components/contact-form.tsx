@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import { Input, Select, Textarea } from "@/components/ui/input";
 
 const topics = [
-  "Hiring a design agency",
   "Agency listing application",
   "Correction to a listing",
   "Press or research",

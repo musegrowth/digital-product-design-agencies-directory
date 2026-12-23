@@ -218,12 +218,8 @@ export function ListicleExplorer({ listicle }: { listicle: Listicle }) {
               </p>
               <p className="mx-auto mt-1.5 max-w-md text-sm leading-relaxed text-muted-foreground">
                 Our editorial team is completing reference checks for this
-                category. Submit a project and we’ll send a matched shortlist
-                directly, ahead of publication.
+                category. Ranked agencies will appear here once published.
               </p>
-              <Button asChild size="md" className="mt-5">
-                <a href="/submit-project">Request a shortlist</a>
-              </Button>
             </div>
           ) : (
             <div className="mt-5 rounded-2xl border border-dashed border-border-strong bg-surface p-10 text-center sm:rounded-3xl">

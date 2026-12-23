@@ -8,6 +8,7 @@ export const metadata = pageMetadata({
   description:
     "How Digital Product Design Agencies collects, uses, stores, and shares personal data, written in plain language for buyers, agencies, and legal teams.",
   path: "/privacy",
+  noindex: true,
 });
 
 const sections: LegalSection[] = [

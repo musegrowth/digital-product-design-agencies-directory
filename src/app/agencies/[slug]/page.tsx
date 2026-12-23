@@ -42,6 +42,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: `${agency.name}: Design Agency Profile and Rankings`,
     description: [agency.tagline, agency.description].filter(Boolean).join(". ").slice(0, 300),
     path: `/agencies/${agency.slug}`,
+    noindex: true,
     absoluteTitle: true,
   });
 }
@@ -349,25 +350,6 @@ export default async function AgencyPage({ params }: PageProps) {
                 </section>
               ) : null}
 
-              <section className="relative overflow-hidden rounded-2xl bg-ink p-6 text-white">
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute -right-12 -top-12 size-40 rounded-full border-[20px] border-white/10"
-                />
-                <h2 className="relative text-lg font-semibold">
-                  Hiring for a project like this?
-                </h2>
-                <p className="relative mt-2 text-sm leading-relaxed text-white/85">
-                  Send one brief and we’ll shortlist {agency.name} and other
-                  studios that fit your scope and budget.
-                </p>
-                <Button asChild size="md" className="relative mt-5">
-                  <Link href="/submit-project">
-                    Submit a project
-                    <ArrowRight />
-                  </Link>
-                </Button>
-              </section>
             </aside>
           </div>
 

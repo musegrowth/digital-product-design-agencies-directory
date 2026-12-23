@@ -245,9 +245,9 @@ export default async function CategoryPage({ params }: PageProps) {
       />
 
       <CTA
-        title={`Shortlist ${listicle.name} partners in days, not months`}
-        description="Submit one brief with your scope, budget, and timeline. You approve the shortlist before anything reaches an agency."
-        primary={{ label: "Submit a project", href: "/submit-project" }}
+        title={`Compare ${listicle.name} partners on evidence`}
+        description="Every agency is scored on the same four published pillars. Browse the full ranking or read how we score."
+        primary={{ label: "Browse all agencies", href: "/agencies" }}
         secondary={{ label: "How we rank", href: "/how-we-rank" }}
       />
     </>

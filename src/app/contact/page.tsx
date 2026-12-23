@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Building2, Clock, FileText } from "lucide-react";
+import { Clock, FileText } from "lucide-react";
 
 import { pageMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/layout/page-header";
@@ -12,6 +12,7 @@ export const metadata = pageMetadata({
   description:
     "Talk to the editors at Digital Product Design Agencies. Questions about hiring a design agency, listings, or our ranking method get a reply within one business day.",
   path: "/contact",
+  noindex: true,
 });
 
 const channels = [
@@ -21,13 +22,6 @@ const channels = [
     href: "/how-we-rank#verification",
     description: "Corrections are actioned within 48 hours of verification.",
     icon: FileText,
-  },
-  {
-    title: "Hiring an agency",
-    value: "Submit a project",
-    href: "/submit-project",
-    description: "Send one brief and we’ll suggest agencies that fit.",
-    icon: Building2,
   },
   {
     title: "Response times",

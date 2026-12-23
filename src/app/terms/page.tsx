@@ -8,6 +8,7 @@ export const metadata = pageMetadata({
   description:
     "The terms governing use of the Digital Product Design Agencies directory by companies hiring design agencies and by listed agencies.",
   path: "/terms",
+  noindex: true,
 });
 
 const sections: LegalSection[] = [

@@ -12,6 +12,7 @@ export const metadata = pageMetadata({
   description:
     "Submit one project brief and receive a matched shortlist of vetted digital product design agencies with verification notes within two business days. Free for buyers.",
   path: "/submit-project",
+  noindex: true,
 });
 
 const assurances = [
