@@ -8,7 +8,7 @@ export type ContactBannerCopy = { title: string; description: string };
 /** Default copy is for people choosing an agency; other audiences pass their own. */
 export function ContactBanner({
   title = "Not sure which agency to choose?",
-  description = "Tell us about your project and budget. We’ll point you to agencies in the directory that fit.",
+  description = "Start with agencies that have shipped products like yours, then compare their scores. Questions about a listing or our method? Ask us.",
 }: Partial<ContactBannerCopy>) {
   return (
     <Reveal

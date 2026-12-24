@@ -62,9 +62,9 @@ export function Hero() {
             variants={item}
             className="mt-7 max-w-2xl text-pretty text-base leading-relaxed text-white/90 sm:text-lg"
           >
-            Compare product, web, and mobile design partners on portfolio
-            quality, verified client evidence, and a ranking method you can
-            read in full. Shortlist the studios that fit your brief.
+            Every agency here is scored on the same four pillars, from shipped
+            work to Clutch reviews, and the method is published in full. Use
+            the scores to shortlist the studios that fit your brief.
           </motion.p>
         </motion.div>
       </Container>

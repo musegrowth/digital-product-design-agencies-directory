@@ -31,9 +31,9 @@ export function HiringGuide() {
       />
 
       <Container size="wide">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Intro plus topic index; stays in view while the cards scroll on desktop. */}
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-5">
             <Reveal className="lg:sticky lg:top-28">
               <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-overline font-semibold uppercase text-white ring-1 ring-white/20">
                 <span className="size-1.5 rounded-full bg-cta" />
@@ -43,7 +43,7 @@ export function HiringGuide() {
                 id="hiring-guide-heading"
                 className="mt-4 text-balance text-3xl font-bold leading-[1.1] tracking-display text-white sm:text-4xl"
               >
-                What you need to know before hiring
+                What you need to know before hiring design agencies
               </h2>
 
               <nav aria-label="Hiring guide topics" className="mt-8 hidden lg:block">
@@ -52,7 +52,7 @@ export function HiringGuide() {
                     <li key={topic.id}>
                       <a
                         href={`#guide-${topic.id}`}
-                        className="group flex items-center gap-3 rounded-lg px-2.5 py-2 text-sm font-medium text-white/80 transition-colors duration-150 hover:bg-white/10 hover:text-white"
+                        className="group flex items-center gap-3 rounded-lg px-2.5 py-2 text-base font-medium text-white/80 transition-colors duration-150 hover:bg-white/10 hover:text-white"
                       >
                         <span className="grid size-7 shrink-0 place-items-center rounded-md bg-white/10 font-display text-xs font-bold tabular-nums text-white transition-colors duration-150 group-hover:bg-cta">
                           {pad(index + 1)}
@@ -66,7 +66,7 @@ export function HiringGuide() {
             </Reveal>
           </div>
 
-          <Stagger stagger={0.08} className="flex flex-col gap-4 lg:col-span-8">
+          <Stagger stagger={0.08} className="flex flex-col gap-4 lg:col-span-7">
             {hiringGuide.map((topic, index) => (
               <StaggerItem key={topic.id}>
                 <article
@@ -90,7 +90,7 @@ export function HiringGuide() {
                     </h3>
                   </div>
 
-                  <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                     {topic.body}
                   </p>
 
@@ -138,7 +138,7 @@ export function HiringGuide() {
                       <Quote aria-hidden className="size-3.5 fill-cta text-cta" />
                       Question to ask
                     </figcaption>
-                    <blockquote className="relative mt-2 text-base font-medium leading-relaxed text-white">
+                    <blockquote className="relative mt-2 text-sm font-medium leading-relaxed text-white">
                       {topic.question}
                     </blockquote>
                   </figure>

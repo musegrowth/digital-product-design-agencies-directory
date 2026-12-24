@@ -13,8 +13,8 @@ export function Footer() {
           <div className="flex flex-col gap-6">
             <Logo />
             <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
-              The curated directory of digital product design agencies, ranked on
-              portfolio quality, verified client evidence, and a public method.
+              A directory of digital product design agencies, ranked on shipped
+              work and client evidence using a method we publish in full.
             </p>
           </div>
 

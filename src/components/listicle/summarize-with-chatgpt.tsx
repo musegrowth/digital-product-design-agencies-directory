@@ -50,7 +50,7 @@ export function SummarizeWithChatGPT({
         </span>
         <div className="min-w-0">
           <h2 className="text-lg font-semibold text-foreground">
-            Summarize this page with ChatGPT
+            Summarise this page with ChatGPT
           </h2>
           <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted-foreground">
             Open this ranking in ChatGPT with a prompt already written. It

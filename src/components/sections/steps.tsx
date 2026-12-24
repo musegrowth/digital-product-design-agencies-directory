@@ -12,8 +12,8 @@ export function Steps() {
         <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading
             align="left"
-            title="From brief to shortlist in three steps"
-            description="A structured way to choose a design partner that your team can review, not a list of ads."
+            title="How to shortlist an agency here"
+            description="Pick a specialism, compare the scores, then contact the agencies yourself. Nobody pays to appear on a list."
           />
         </div>
 

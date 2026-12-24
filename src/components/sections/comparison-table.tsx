@@ -29,7 +29,7 @@ function ScorePill({ value, strong }: { value?: number; strong?: boolean }) {
         "inline-flex items-baseline gap-0.5 rounded-full px-2.5 py-1 font-mono text-sm font-semibold tabular-nums",
         strong
           ? "bg-accent text-accent-foreground"
-          : "bg-accent-soft text-accent-soft-foreground",
+          : "text-foreground",
       )}
     >
       {value.toFixed(1)}

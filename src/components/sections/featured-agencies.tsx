@@ -13,7 +13,7 @@ const trustIcons: Record<(typeof trustSignals)[number], LucideIcon> = {
 };
 
 export function FeaturedAgencies() {
-  const agencies = getFeaturedListicleAgencies(10);
+  const agencies = getFeaturedListicleAgencies(6);
   if (agencies.length === 0) return null;
 
   return (

@@ -38,7 +38,7 @@
           "name": "UI/UX Design",
           "flag": "featured",
           "meta_title": "Top UI/UX Design Agencies in 2027",
-          "meta_description": "Compare the top UI/UX design agencies, ranked on portfolio quality, verified client evidence, and design process. Human-curated, never pay-to-play.",
+          "meta_description": "Compare the top UI/UX design agencies in 2027, scored on design taste, process, results and team depth. Editor-reviewed, with no paid placement.",
           "heading": "Top UI/UX Design Agencies in 2027",
           "subheading": "Research-led design partners for web, mobile, and SaaS products, scored on portfolio quality, client evidence, and process, never on paid placement.",
           "description": "UI/UX design agencies take a product from research and information architecture to high-fidelity interfaces, prototypes, and a design system engineering can build from. Every agency in this ranking is reviewed by a human editor against the same published criteria before it appears here.",
@@ -113,7 +113,7 @@
                 "country": "United Arab Emirates"
               },
               "team_size": "50 - 249",
-              "founded": 2021,
+              "founded": 2020,
               "min_project": "$10,000+",
               "hourly_rate": "$50 - $99/hr",
               "rating": 4.9,
@@ -147,7 +147,15 @@
               "website_url": "",
               "linkedin_url": "",
               "clutch_url": "",
-              "designrush_url": ""
+              "designrush_url": "",
+              "scores": {
+                "design_taste": 8.5,
+                "process": 9.0,
+                "results": 8.0,
+                "team_depth": 7.5,
+                "total": 8.3
+              },
+              "pricing_model": "Fixed or dedicated team"
             },
             {
               "slug": "clay",
@@ -193,7 +201,21 @@
               "website_url": "",
               "linkedin_url": "",
               "clutch_url": "",
-              "designrush_url": ""
+              "designrush_url": "",
+              "scores": {
+                "design_taste": 8.5,
+                "process": 7.0,
+                "results": 7.0,
+                "team_depth": 7.0,
+                "total": 7.4
+              },
+              "pricing_model": "Fixed, T&M or retainer",
+              "min_project": "$50,000+",
+              "hourly_rate": "$150 - $199/hr",
+              "rating": 4.8,
+              "reviews": 32,
+              "rating_source": "Clutch",
+              "founded": 2016
             },
             {
               "slug": "ramotion",
@@ -207,7 +229,7 @@
                 "state_code": "CA",
                 "country": "United States"
               },
-              "team_size": "70",
+              "team_size": "10 - 49",
               "founded": 2009,
               "rating": 4.9,
               "reviews": 29,
@@ -234,7 +256,16 @@
               "logo": {
                 "initials": "R",
                 "url": "/logos/ramotion.png"
-              }
+              },
+              "scores": {
+                "design_taste": 8.0,
+                "process": 7.0,
+                "results": 8.0,
+                "team_depth": 8.0,
+                "total": 7.8
+              },
+              "min_project": "$50,000+",
+              "hourly_rate": "$150 - $199/hr"
             },
             {
               "slug": "halo-lab",
@@ -273,7 +304,17 @@
               "logo": {
                 "initials": "H",
                 "url": "/logos/halo-lab.webp"
-              }
+              },
+              "scores": {
+                "design_taste": 7.5,
+                "process": 8.0,
+                "results": 6.5,
+                "team_depth": 7.5,
+                "total": 7.4
+              },
+              "pricing_model": "Fixed or dedicated team",
+              "min_project": "$10,000+",
+              "hourly_rate": "$25 - $49/hr"
             },
             {
               "slug": "eleken",
@@ -289,7 +330,7 @@
               "team_size": "100+",
               "founded": 2015,
               "rating": 4.9,
-              "reviews": 133,
+              "reviews": 134,
               "rating_source": "Clutch",
               "services": [
                 "UI/UX Design",
@@ -312,7 +353,17 @@
               "logo": {
                 "initials": "E",
                 "url": "/logos/eleken.png"
-              }
+              },
+              "scores": {
+                "design_taste": 6.5,
+                "process": 7.0,
+                "results": 6.5,
+                "team_depth": 7.0,
+                "total": 6.8
+              },
+              "pricing_model": "Monthly subscription",
+              "min_project": "$10,000+",
+              "hourly_rate": "$25 - $49/hr"
             },
             {
               "slug": "fantasy",
@@ -349,6 +400,13 @@
               "logo": {
                 "initials": "F",
                 "url": "/logos/fantasy.svg"
+              },
+              "scores": {
+                "design_taste": 9.0,
+                "process": 4.0,
+                "results": 7.0,
+                "team_depth": 8.0,
+                "total": 7.0
               }
             },
             {
@@ -385,7 +443,20 @@
               "logo": {
                 "initials": "u",
                 "url": "/logos/ustwo.png"
-              }
+              },
+              "scores": {
+                "design_taste": 9.5,
+                "process": 8.0,
+                "results": 7.0,
+                "team_depth": 9.5,
+                "total": 8.5
+              },
+              "min_project": "$50,000+",
+              "hourly_rate": "$150 - $199/hr",
+              "rating": 4.5,
+              "reviews": 2,
+              "rating_source": "Clutch",
+              "team_size": "50 - 249"
             },
             {
               "slug": "fuselab-creative",
@@ -426,7 +497,17 @@
               "logo": {
                 "initials": "F",
                 "url": "/logos/fuselab-creative.png"
-              }
+              },
+              "scores": {
+                "design_taste": 4.0,
+                "process": 4.0,
+                "results": 5.0,
+                "team_depth": 6.0,
+                "total": 4.8
+              },
+              "pricing_model": "Fixed price",
+              "min_project": "$25,000+",
+              "hourly_rate": "$100 - $149/hr"
             },
             {
               "slug": "phenomenon-studio",
@@ -467,46 +548,17 @@
               "logo": {
                 "initials": "P",
                 "url": "/logos/phenomenon-studio.png"
-              }
-            },
-            {
-              "slug": "cieden",
-              "agency_title": "Cieden",
-              "rank": 10,
-              "tagline": "UI/UX design company for product-led teams",
-              "description": "Remote-first UI/UX design company with roots in Lviv and teams across Europe and North America. Provides UX strategy, audits and dedicated design teams for product companies such as Apollo.io and Blizzard.",
-              "location": {
-                "city": "Lviv",
-                "state": "Ukraine",
-                "country": "Ukraine"
               },
-              "team_size": "50",
-              "founded": 2016,
-              "rating": 4.9,
-              "reviews": 46,
-              "rating_source": "Clutch",
-              "services": [
-                "UI/UX Design",
-                "UX Strategy",
-                "UX Consulting",
-                "UX Audit",
-                "AI Prototyping",
-                "Dedicated Design Team"
-              ],
-              "industries": [
-                "SaaS",
-                "B2B",
-                "Gaming"
-              ],
-              "website_url": "",
-              "linkedin_url": "",
-              "clutch_url": "",
-              "designrush_url": "",
-              "badges": [],
-              "logo": {
-                "initials": "C",
-                "url": "/logos/cieden.png"
-              }
+              "scores": {
+                "design_taste": 8.8,
+                "process": 8.0,
+                "results": 7.0,
+                "team_depth": 8.0,
+                "total": 7.9
+              },
+              "pricing_model": "Fixed or dedicated team",
+              "min_project": "$10,000+",
+              "hourly_rate": "$50 - $99/hr"
             }
           ]
         }
