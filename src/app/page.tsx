@@ -53,6 +53,8 @@ export default function HomePage() {
         "@type": "WebSite",
         "@id": `${siteConfig.url}/#website`,
         name: siteConfig.name,
+        // Google picks the site name shown above the URL in search results from this.
+        alternateName: "digitalproductdesignagencies",
         url: siteConfig.url,
         description: siteConfig.description,
         publisher: { "@id": `${siteConfig.url}/#organization` },

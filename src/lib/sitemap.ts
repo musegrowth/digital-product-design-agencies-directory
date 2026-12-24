@@ -1,5 +1,3 @@
-import type { MetadataRoute } from "next";
-
 import { siteConfig } from "@/lib/data/site";
 import { methodologyUpdated } from "@/lib/data/methodology";
 import {
@@ -14,7 +12,8 @@ import {
  * uses its revision date. Pages with no tracked date leave it
  * out, which is better than a date that moves on every deploy.
  */
-export default function sitemap(): MetadataRoute.Sitemap {
+/** Every indexable page, for /sitemap.xml. */
+export function sitemapEntries(): { url: string; lastModified?: Date }[] {
   const data = listicleDataUpdated();
 
   const pages: { route: string; updated?: Date }[] = [
@@ -25,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { route: "/categories/services" },
     { route: "/how-we-rank", updated: new Date(methodologyUpdated) },
     { route: "/list-your-agency" },
+    { route: "/sitemap" },
     ...publishedListicleSlugs().map((slug) => ({
       route: `/categories/${slug}`,
       updated: listicleUpdated(slug),

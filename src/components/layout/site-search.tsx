@@ -110,10 +110,10 @@ export function SiteSearch({ items, variant = "nav", onNavigate, className }: Si
         )}
       >
         {item.logoUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element -- 28px decorative mark
+          // eslint-disable-next-line @next/next/no-img-element -- 28px logo mark
           <img
             src={item.logoUrl}
-            alt=""
+            alt={`${item.label} logo`}
             width={28}
             height={28}
             className="size-7 shrink-0 rounded-md border border-border object-cover"

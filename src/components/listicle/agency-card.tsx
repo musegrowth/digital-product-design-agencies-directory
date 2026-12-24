@@ -76,7 +76,7 @@ export function AgencyLogo({
       >
         <Image
           src={agency.logoUrl}
-          alt=""
+          alt={`${agency.name} logo`}
           width={56}
           height={56}
           className="size-full object-cover"

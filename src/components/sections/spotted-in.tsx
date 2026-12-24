@@ -4,17 +4,23 @@ import { Container, Section } from "@/components/ui/container";
 import { Stagger, StaggerItem } from "@/components/ui/reveal";
 
 /** Platforms and publications our research draws on, each with its own site icon. */
-const SOURCES: { name: string; logos: string[] }[] = [
-  { name: "Clutch", logos: ["/sources/clutch.png"] },
-  { name: "Awwwards", logos: ["/sources/awwwards.png"] },
-  { name: "Dribbble", logos: ["/sources/dribbble.png"] },
-  { name: "Behance", logos: ["/sources/behance.png"] },
-  { name: "Nielsen Norman", logos: ["/sources/nngroup.png"] },
-  { name: "UX Collective", logos: ["/sources/uxcollective.png"] },
-  { name: "It’s Nice That", logos: ["/sources/itsnicethat.png"] },
-  { name: "Fast Company", logos: ["/sources/fastcompany.jpg"] },
-  { name: "App Store / Play", logos: ["/sources/appstore.png", "/sources/googleplay.png"] },
-  { name: "Google Maps", logos: ["/sources/googlemaps.png"] },
+const SOURCES: { name: string; logos: { src: string; alt: string }[] }[] = [
+  { name: "Clutch", logos: [{ src: "/sources/clutch.png", alt: "Clutch logo" }] },
+  { name: "Awwwards", logos: [{ src: "/sources/awwwards.png", alt: "Awwwards logo" }] },
+  { name: "Dribbble", logos: [{ src: "/sources/dribbble.png", alt: "Dribbble logo" }] },
+  { name: "Behance", logos: [{ src: "/sources/behance.png", alt: "Behance logo" }] },
+  { name: "Nielsen Norman", logos: [{ src: "/sources/nngroup.png", alt: "Nielsen Norman Group logo" }] },
+  { name: "UX Collective", logos: [{ src: "/sources/uxcollective.png", alt: "UX Collective logo" }] },
+  { name: "It’s Nice That", logos: [{ src: "/sources/itsnicethat.png", alt: "It’s Nice That logo" }] },
+  { name: "Fast Company", logos: [{ src: "/sources/fastcompany.jpg", alt: "Fast Company logo" }] },
+  {
+    name: "App Store / Play",
+    logos: [
+      { src: "/sources/appstore.png", alt: "Apple App Store logo" },
+      { src: "/sources/googleplay.png", alt: "Google Play logo" },
+    ],
+  },
+  { name: "Google Maps", logos: [{ src: "/sources/googlemaps.png", alt: "Google Maps logo" }] },
 ];
 
 export function SpottedIn() {
@@ -43,9 +49,9 @@ export function SpottedIn() {
                 <span className="flex shrink-0 items-center gap-1">
                   {source.logos.map((logo) => (
                     <Image
-                      key={logo}
-                      src={logo}
-                      alt=""
+                      key={logo.src}
+                      src={logo.src}
+                      alt={logo.alt}
                       width={22}
                       height={22}
                       className="size-[1.375rem] rounded-[5px] object-contain"
